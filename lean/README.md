@@ -50,7 +50,7 @@ In `FixedGap/`:
 | `Main.lean` | statement with Mathlib notions, sanity checks | 8 |
 | `Check.lean` | statements and axioms | 8 |
 
-In `SevenColors/`, comments write `A(p,b)` for the statement A(p,b) of Section 7.1: there is no coloring of the nonempty subsets of a set with 4p + 3 − 2b points with p colors that has no monochromatic induced D₆ and in which b given colors contain no fork. Lean calls it `Anker p b (4*p+3-2*b)`. The files marked as generated contain search trees and tables that were written by programs. Lean checks them in its kernel, so these programs are not needed to trust the result.
+In `SevenColors/`, comments write `A(p,b)` for the statement A(p,b) of Section 7.1: there is no coloring of the nonempty subsets of a set with 4p + 3 − 2b points with p colors that has no monochromatic induced D₆ and in which b given colors contain no fork. Lean calls it `Anker p b (4*p+3-2*b)`. The files marked as generated contain search trees and tables that were written by programs. Lean checks them in its kernel, so these programs are not needed to trust the result. They are in [`../search`](../search/README.md).
 
 Many names are German. `Raute` is a diamond, `Anker` an anchor, `Farbe` or `farben` a color or colors, `gesperrt` means blocked, `Regeln` are the local rules, `Baum` is a tree, `sechsVerlust` bounds the loss, `treffer` counts sets of a given color, `Schluss` is a conclusion, `Hauptsatz` the main theorem, and `Gutachten` means review.
 

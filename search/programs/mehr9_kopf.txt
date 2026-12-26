@@ -1,0 +1,145 @@
+import ZehnBaum
+/-! Checker for the search on nine points.  WRITTEN by mehr9_erzeugen.py from mehr9_kopf.txt.
+Soundness is proved in Mehr9.lean, the origin of the data plays no role.
+
+Points are 0 to 8.  The pair `i < j` has the number `j(j-1)/2+i`, there are 36.  A state consists of
+three sets of pairs `a b c`, the pairs known to have colour 0, 1, 2.  A pattern is a complete
+colouring of the first `n` pairs, stored as the sets of colour 0 and 1.
+
+The data of a pattern are a bit sequence, lowest bit first.  Marks (3 bits):
+1 branches on the colour of a pair,
+2 is a leaf by counting pairs of one colour, 5 one by counting pairs of colour 0 or 1,
+3 names six-sets with six pairs of colour 0 and of colour 1 and counts pairs of colour 2 elsewhere,
+4 refers to a pattern of the next larger size, renamed and perhaps with colours 0 and 1 exchanged. -/
+
+namespace Kern.Neuner
+set_option maxRecDepth 100000
+noncomputable section
+open Zehner (mit bit mind hol Tab)
+
+local notation "wenn[" β "] " b:max t:max f:max => @Bool.rec (fun _ => β) f t b
+local notation "falls " b:max t:max " sonst " f => @Bool.rec (fun _ => Nat) f t b
+
+/-- The pairs of the 84 six-sets, 36 bits each. -/
+def sechsN : Nat := @SECHS@
+/-- The points of the 84 six-sets, 9 bits each. -/
+def punkteN : Nat := @PUNKTE@
+/-- The ends of the pairs, `i+16*j`, 8 bits each. -/
+def endenN : Nat := @ENDEN@
+/-- The number of the pair of `x` and `y` at position `9*x+y`, 6 bits each. -/
+def indexN : Nat := @INDEX@
+
+def sechs (t : Nat) : Nat := Nat.mod (Nat.div sechsN (Nat.pow 2 (Nat.mul 36 t))) 0x1000000000
+def punkte (t : Nat) : Nat := Nat.mod (Nat.div punkteN (Nat.pow 2 (Nat.mul 9 t))) 512
+def ende (e : Nat) : Nat := Nat.mod (Nat.div endenN (Nat.pow 2 (Nat.mul 8 e))) 256
+def index (x y : Nat) : Nat :=
+  Nat.mod (Nat.div indexN (Nat.pow 2 (Nat.mul 6 (Nat.add (Nat.mul 9 x) y)))) 64
+/-- Digit `i` of a renaming. -/
+def stelle (q i : Nat) : Nat := Nat.mod (Nat.div q (Nat.pow 16 i)) 16
+/-- The pair `e`, renamed by `q`. -/
+def bild (q e : Nat) : Nat :=
+  mit (ende e) fun w => index (stelle q (Nat.mod w 16)) (stelle q (Nat.div w 16))
+
+/-- Side conditions: at most five pairs of colour 1 in `mx` and of colour 0 in `my`, at most `k` of
+colour 2 in `mw`, between `lo` and `hi` of colour 2 in all.  Renamings end in `f0` or `f1` from digit `s`
+on. -/
+structure Par where
+  (mx my mw k lo hi s f0 f1 : Nat)
+
+def pW : Par := ⟨@EFX@, @EFY@, @E7@, 2, 0, 5, 5, 0x8765, 0x8756⟩
+def pF0 : Par := ⟨@EFX@, @EFY@, @E7@, 2, 0, 3, 7, 0x87, 0x87⟩
+def pF4 : Par := ⟨@EFX@, @EFY@, @E7@, 2, 4, 4, 7, 0x87, 0x87⟩
+def pF5 : Par := ⟨@EFX@, @EFY@, @E7@, 2, 5, 5, 7, 0x87, 0x87⟩
+def pS0 : Par := ⟨0, 0, @E8@, 2, 0, 3, 9, 0, 0⟩
+def pS4 : Par := ⟨0, 0, @E8@, 3, 4, 4, 9, 0, 0⟩
+def pS5 : Par := ⟨0, 0, @E8@, 3, 5, 5, 9, 0, 0⟩
+def pA0 : Par := ⟨0, 0, 0, 0, 0, 3, 9, 0, 0⟩
+def pA4 : Par := ⟨0, 0, 0, 0, 4, 4, 9, 0, 0⟩
+def pA5 : Par := ⟨0, 0, 0, 0, 5, 5, 9, 0, 0⟩
+
+/-- Leaf by counting, `i` says which count. -/
+def zaehl (P : Par) (a b c i : Nat) : Bool :=
+  wenn[Bool] (Nat.ble 4 i)
+    (wenn[Bool] (Nat.ble 6 i)
+      (mind (Nat.sub 24 P.lo) (wenn[Nat] (Nat.beq i 6) b a))
+      (mind 24 (Nat.lor c (wenn[Nat] (Nat.beq i 4) b a))))
+    (wenn[Bool] (Nat.ble 2 i)
+      (wenn[Bool] (Nat.beq i 2) (mind (Nat.succ P.k) (Nat.land c P.mw)) (mind (Nat.succ P.hi) c))
+      (mind 6 (wenn[Nat] (Nat.beq i 0) (Nat.land b P.mx) (Nat.land a P.my))))
+
+/-- `k` further six-sets with numbers from `v` on, `u` is the union so far. -/
+def balance (a b : Nat) (f : Nat → Bool) (k : Nat) : Nat → Nat → Nat → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Bool) (fun _ _ u => f u) (fun _ r y v u =>
+    mit (Nat.mod y 128) fun t => wenn[Bool] (Nat.ble v t) (wenn[Bool] (Nat.blt t 84)
+      (mit (sechs t) fun U => wenn[Bool] (mind 6 (Nat.land a U)) (wenn[Bool] (mind 6 (Nat.land b U))
+        (mit (Nat.div y 128) fun y => mit (Nat.lor u U) fun u => r y (Nat.succ t) u) false) false)
+      false) false) k
+
+/-- Enough pairs of colour 2 outside `u`: either known ones, or because `lo` exist. -/
+def aussen (P : Par) (a b c k w u : Nat) : Bool :=
+  wenn[Bool] (Nat.beq w 0) (mind (Nat.sub 6 k) (Nat.xor c (Nat.land c u)))
+    (wenn[Bool] (mind (Nat.sub (Nat.add P.lo k) 5) (Nat.xor u (Nat.land u (Nat.lor a b)))) false true)
+
+/-- `q` lists all numbers below nine. -/
+def umb (q : Nat) : Bool :=
+  Nat.beq (Nat.lor (Nat.lor (Nat.lor (Nat.lor (Nat.pow 2 (stelle q 0)) (Nat.pow 2 (stelle q 1)))
+    (Nat.lor (Nat.pow 2 (stelle q 2)) (Nat.pow 2 (stelle q 3))))
+    (Nat.lor (Nat.lor (Nat.pow 2 (stelle q 4)) (Nat.pow 2 (stelle q 5)))
+    (Nat.lor (Nat.pow 2 (stelle q 6)) (Nat.pow 2 (stelle q 7)))))
+    (Nat.pow 2 (stelle q 8))) 511
+
+/-- `x`, `y` or `z`, by the colour of pair `e` in the pattern `ma mb`. -/
+def farbe (ma mb e : Nat) (x y z : Nat) : Nat := wenn[Nat] (bit ma e) x (wenn[Nat] (bit mb e) y z)
+
+/-- The first `n` pairs of the pattern, renamed by `q`, are in `a b c`. -/
+def passt (q ma mb a b c n : Nat) : Bool :=
+  @Nat.rec (fun _ => Bool) true (fun e r => wenn[Bool] (bit (farbe ma mb e a b c) (bild q e)) r false) n
+
+def zitat (C : Tab) (cz n : Nat) (P : Par) (f j q a b c : Nat) : Bool :=
+  wenn[Bool] (Nat.blt j cz) (wenn[Bool] (umb q)
+    (wenn[Bool] (Nat.beq (Nat.div q (Nat.pow 16 P.s)) (wenn[Nat] (Nat.beq f 0) P.f0 P.f1))
+      (hol C j fun ma mb => wenn[Bool] (Nat.beq f 0) (passt q ma mb a b c n) (passt q ma mb b a c n))
+      false) false) false
+
+/-- One step of `lauf`. -/
+def schritt (C : Tab) (cz n : Nat) (P : Par) (r : Nat → Nat → Nat → Nat → Nat)
+    (x a b c : Nat) : Nat :=
+  mit (Nat.mod x 8) fun t => mit (Nat.div x 8) fun y =>
+  falls (Nat.beq t 3)
+    (mit (Nat.mod y 8) fun k => mit (Nat.div y 16) fun z =>
+      wenn[Nat] (balance a b (aussen P a b c k (Nat.mod (Nat.div y 8) 2)) k z 0 0)
+        (Nat.div z (Nat.pow 128 k)) 0) sonst
+  falls (Nat.beq t 2)
+    (wenn[Nat] (zaehl P a b c (Nat.mod y 8)) (Nat.div y 8) 0) sonst
+  falls (Nat.beq t 1)
+    (mit (Nat.mod y 64) fun e => wenn[Nat] (Nat.blt e 36)
+      (mit (Nat.div y 64) fun z => mit (Nat.pow 2 e) fun p =>
+        mit (Nat.lor a p) fun a' => mit (r z a' b c) fun z =>
+        mit (Nat.lor b p) fun b' => mit (r z a b' c) fun z =>
+        mit (Nat.lor c p) fun c' => r z a b c') 0) sonst
+  falls (Nat.beq t 4)
+    (mit (Nat.mod (Nat.div y 2) 4096) fun j => mit (Nat.div y 8192) fun z =>
+      mit (Nat.mod z 0x1000000000) fun q =>
+      wenn[Nat] (zitat C cz n P (Nat.mod y 2) j q a b c) (Nat.div z 0x1000000000) 0) sonst
+  falls (Nat.beq t 5)
+    (wenn[Nat] (mind (Nat.sub 37 P.lo) (Nat.lor a b)) y 0) sonst 0
+
+/-- Reads one tree of depth at most `d`.  Zero means failure, else the remaining data. -/
+def lauf (C : Tab) (cz n : Nat) (P : Par) (d : Nat) : Nat → Nat → Nat → Nat → Nat :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat) (fun _ _ _ _ => 0)
+    (fun _ r => schritt C cz n P r) d
+
+/-- The pairs of colour `i` in the first `m` pairs of a pattern. -/
+def anfang (ma mb i : Nat) (m : Nat) : Nat :=
+  @Nat.rec (fun _ => Nat) 0 (fun e r =>
+    wenn[Nat] (Nat.beq (farbe ma mb e 0 1 2) i) (Nat.lor r (Nat.pow 2 e)) r) m
+
+/-- The data `x` refute the pattern `i` of `T`, which colours `m` pairs. -/
+def ok (T C : Tab) (cz n m : Nat) (P : Par) (x i : Nat) : Bool :=
+  hol T i fun ma mb => mit (anfang ma mb 0 m) fun a => mit (anfang ma mb 1 m) fun b =>
+    mit (anfang ma mb 2 m) fun c => Nat.blt 0 (lauf C cz n P 40 x a b c)
+
+/-- The data in the list refute the patterns from `i` on. -/
+def folge (T C : Tab) (cz n m : Nat) (P : Par) (l : List Nat) : Nat → Bool :=
+  @List.rec _ (fun _ => Nat → Bool) (fun _ => true)
+    (fun x _ r i => wenn[Bool] (ok T C cz n m P x i) (mit (Nat.succ i) r) false) l

@@ -26,6 +26,15 @@ For D₅ and k ≤ 7 the values were announced earlier in [leyu2008/five-diamond
 - `article/`: the article as LaTeX source and PDF.
 - `lean/`: the Lean package. Its [README](lean/README.md) explains how to check it.
 - `examples/check_examples.py`: recomputes the worked examples of the article in a few seconds with plain Python.
+- `search/`: the programs that wrote the generated Lean files, with a script that runs them again and compares the result. See its [README](search/README.md).
+
+## Methods and tools
+
+- **Checking.** All proofs were written in Lean 4 with Mathlib and are checked by Lean's kernel. `leanchecker` replayed them independently of the build.
+- **Searching.** Our own programs in C++ and Python searched the case distinctions on nine, ten and eleven points and wrote them as Lean files. Linear programs solved with HiGHS gave the weights for part of the nine-point case.
+- **AI agents.** Some agents looked for proofs and others, without knowledge of that work, tried to find errors in them.
+
+The correctness of the two theorems rests only on Lean and on the statements being the intended ones. The other tools helped to find the proofs.
 
 ## Citation
 
@@ -37,4 +46,4 @@ Agents based on OpenAI Codex and Anthropic's Claude contributed extensively to f
 
 ## License
 
-The article in `article/` is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code and the Python script are released under the [Apache License 2.0](lean/LICENSE).
+The article in `article/` is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code and all programs in `search/` and `examples/` are released under the [Apache License 2.0](lean/LICENSE).
