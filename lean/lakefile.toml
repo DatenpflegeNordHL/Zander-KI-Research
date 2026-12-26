@@ -1,0 +1,23 @@
+name = "diamond-ramsey"
+version = "0.1.0"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["FixedGap", "ExactValues", "Check"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "FixedGap"
+
+[[lean_lib]]
+name = "SevenColors"
+
+[[lean_lib]]
+name = "ExactValues"
+
+[[lean_lib]]
+name = "Check"

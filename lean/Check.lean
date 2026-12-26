@@ -1,0 +1,20 @@
+/-
+Copyright 2026 Dustin Zander.
+Released under the Apache License 2.0 as described in the file LICENSE.
+-/
+import FixedGap.Check
+import ExactValues
+
+/-! The build fails if `exact_values` no longer agrees with the statement below, or if its proof
+uses anything beyond the three standard axioms.  `FixedGap/Check.lean` does the same for the main
+theorem and for the order on `D j`. -/
+
+example (k : ℕ) (one : 1 ≤ k) (le : k ≤ 7) :
+    IsLeast {n | ∀ c : Finset (Fin n) → Fin k,
+      ∃ f : Gutachten.D 5 ↪o Finset (Fin n), ∃ t, ∀ x, c (f x) = t} (4 * k) ∧
+    IsLeast {n | ∀ c : Finset (Fin n) → Fin k,
+      ∃ f : Gutachten.D 6 ↪o Finset (Fin n), ∃ t, ∀ x, c (f x) = t} (4 * k) :=
+  ExactValues.exact_values k one le
+
+/-- info: 'ExactValues.exact_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms ExactValues.exact_values

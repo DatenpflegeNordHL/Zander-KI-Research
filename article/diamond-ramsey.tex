@@ -1,0 +1,614 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{alltt}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\loss}{loss}
+\DeclareMathOperator{\cost}{cost}
+\newcommand{\todo}[1]{\textbf{[To do: #1]}}
+
+\title[Five- and six-diamonds in the Boolean lattice]{Multicolor Ramsey numbers of the five- and six-diamond in the Boolean lattice}
+\author{Dustin Zander}
+\address{Zander Research, L\"ubeck, Germany}
+\date{Draft of 26 December 2026. Not for circulation}
+
+\begin{document}
+
+\begin{abstract}
+Let $D_j$ be the poset with a minimum, a maximum and $j$ pairwise incomparable elements between them. Let $R_k(D_j)$ be the least $n$ such that every coloring of the Boolean lattice $\B_n$ with $k$ colors contains a monochromatic induced copy of $D_j$. We prove that there is a constant $C$ such that
+\[
+  4k\le R_k(D_5)\le R_k(D_6)\le 4k+C\qquad\text{for every } k\ge 1 ,
+\]
+so $R_k(D_5)/k$ and $R_k(D_6)/k$ both tend to $4$. We also prove that $R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le7$. The first proof restricts the coloring to an interval on which it is extremal for a suitable cost function, and shows that the dimension of an extremal coloring is bounded by a number that does not depend on the number of colors. The second proof is computer-assisted. Both theorems have been formally verified in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Boolean lattice $\B_n$ is the family of all subsets of $[n]=\{1,\dots,n\}$, ordered by inclusion. An \emph{induced copy} of a poset $P$ in $\B_n$ is the image of a map $f\colon P\to\B_n$ with $f(x)\subseteq f(y)$ if and only if $x\le y$. For $k\ge1$ let $R_k(P)$ be the least $n$ such that every coloring of the sets in $\B_n$ with at most $k$ colors contains a monochromatic induced copy of $P$. Axenovich and Walzer~\cite{AW} introduced these numbers and proved that $R_k(P)=\Theta(k)$ for every fixed $P$ that is not an antichain.
+
+For $j\ge1$ the \emph{$j$-diamond} $D_j$ consists of a minimum, a maximum and $j$ pairwise incomparable elements between them. Bohman, Cong, Dubroff, Huang, Li and Ngo~\cite{BCDHLN} proved that $R_k(D_j)\le jk$ for all $k$ and all $j\ge2$, with equality for $j=2,3,4$, and pointed out $D_5$ as the smallest open case. A lower bound of $4k$ for $D_5$ and $D_6$ comes from coloring blocks of four consecutive levels. For $D_5$ it is stated in~\cite{BCDHLN}, and for both it is a case of the bound $R_k(D_r)\ge k\cdot\mathrm{sp}(r)$ of Tan, Wei, Lai and Zhang~\cite{TWLZ}, where $\mathrm{sp}(r)$ is the least $m$ with $\binom{m}{\lfloor m/2\rfloor}\ge r$, since $\mathrm{sp}(5)=\mathrm{sp}(6)=4$. Figure~\ref{fig:posets} shows the two posets. Our main result determines both numbers up to an additive constant.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8, every node/.style={circle,fill,inner sep=1.5pt}]
+\begin{scope}
+  \node (b) at (0,0) {}; \node (t) at (0,2.4) {};
+  \foreach \i in {-2,...,2} { \node (m\i) at (0.7*\i,1.2) {}; \draw (b)--(m\i)--(t); }
+  \node[draw=none,fill=none,rectangle] at (0,-0.6) {$D_5$};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+  \node (b) at (0,0) {}; \node (t) at (0,2.4) {};
+  \foreach \i in {0,...,5} { \node (m\i) at (0.7*\i-1.75,1.2) {}; \draw (b)--(m\i)--(t); }
+  \node[draw=none,fill=none,rectangle] at (0,-0.6) {$D_6$};
+\end{scope}
+\begin{scope}[xshift=10.4cm]
+  \node (t) at (0,2.4) {};
+  \foreach \i in {0,...,5} { \node (m\i) at (0.7*\i-1.75,1.2) {}; \draw (m\i)--(t); }
+  \node[draw=none,fill=none,rectangle] at (0,-0.6) {fork};
+\end{scope}
+\end{tikzpicture}
+\caption{The diamonds $D_5$ and $D_6$, and the fork used in the proofs, which is $D_6$ without its minimum.}
+\label{fig:posets}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+There is a constant $C$ such that for every $k\ge1$
+\[
+  4k\le R_k(D_5)\le R_k(D_6)\le 4k+C .
+\]
+\end{theorem}
+
+\begin{corollary}
+$\displaystyle\lim_{k\to\infty}\frac{R_k(D_5)}{k}=\lim_{k\to\infty}\frac{R_k(D_6)}{k}=4$.
+\end{corollary}
+
+For small $k$ we obtain the exact values.
+
+\begin{theorem}\label{thm:seven}
+$R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le7$.
+\end{theorem}
+
+For $D_5$ these values were announced earlier in the public project~\cite{Leyu}. For $D_6$ we know of no earlier claim.
+
+Table~\ref{tab:known} lists the bounds that we are aware of. All upper bounds by other authors have a leading coefficient larger than $4$. For values of $k$ of practical size with $k\ge8$ they are nevertheless better than ours, because our constant $C$ is enormous and we make no attempt to optimize it. We have not checked the results of the public projects. The project~\cite{Leyu} also announces, without a public proof, that the corresponding number for the fork obtained from $D_j$ by deleting the minimum is $k+O_j(1)$. The project AFTD~\cite{AFTD} lists $R_k(D_5)=4k$ as an open problem. For two colors see~\cite{AWdiag,Octopus}, and for further multicolor results see~\cite{CS,KMOW,TYM,TWLZ}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Bound & Range & Source & Kind of source\\
+\midrule
+$R_k(D_5),R_k(D_6)\ge4k$ & all $k$ & \cite{BCDHLN,TWLZ} & preprint, paper\\
+$R_k(D_5)\le5k$, $R_k(D_6)\le6k$ & all $k$ & \cite{BCDHLN} & preprint\\
+$R_k(D_5)\le\lfloor53k/12\rfloor$ & all $k$ & \cite{Octopus} & public repository\\
+$R_k(D_5)\le\min\{\lfloor4.3k\rfloor,\lceil4.196735k\rceil\}$ & all $k$ & \cite{Leyu} & public repository\\
+$R_k(D_5)=4k$ & $k\le7$ & \cite{Leyu} & public repository\\
+$R_8(D_5)\le33$ & $k=8$ & \cite{Leyu} & public repository\\
+\midrule
+$R_k(D_5)\le R_k(D_6)\le4k+C$ & all $k$ & Theorem~\ref{thm:main} & proof in the text, Lean\\
+$R_k(D_5)=R_k(D_6)=4k$ & $k\le7$ & Theorem~\ref{thm:seven} & computer-assisted, Lean\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\caption{Known and claimed bounds, as of 26 December 2026.}
+\label{tab:known}
+\end{table}
+
+The following question remains open.
+
+\begin{question}
+Is $R_k(D_5)=R_k(D_6)=4k$ for every $k\ge1$?
+\end{question}
+
+\subsection*{Outline}
+For both theorems it suffices to bound $R_k(D_6)$ from above. For Theorem~\ref{thm:main}, given a coloring without a monochromatic induced $D_6$, we charge one unit for each color that occurs and a second unit for each color that contains a \emph{fork}, that is, six pairwise incomparable sets below a common set. The color of the empty set contains no fork, so the total cost is at most $2k-1$. We repeatedly pass to an interval $\{X: X\supseteq A\}$ whenever this lowers the cost by at least $|A|/2$. When this is no longer possible, every nonempty $A$ satisfies the strict inequality~\eqref{eq:extremal} below. We call such colorings extremal. The theorem follows once the dimension of an extremal coloring is bounded independently of the number of colors (Proposition~\ref{prop:bounded}).
+
+In Section~\ref{sec:average} we show that in an extremal coloring a random $t$-set has on average at most $6t$ colors among its $i$-subsets for every $i$ with $2\le i\le t$, although there are $\binom ti$ of them. Hence most small sets keep their color under many replacements of a single point (Section~\ref{sec:replace}). Ramsey's theorem for $8$-sets then yields eight points on which the color of an $i$-subset depends only on $i$, for $2\le i\le7$ (Section~\ref{sec:homogeneous}). This contradicts~\eqref{eq:extremal} on sets of size at most eight (Section~\ref{sec:eight}). Figure~\ref{fig:roadmap} shows how the steps depend on each other.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm, >={Stealth[length=2mm]},
+  box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt}]
+  \node[box] (avg) {Lemma~\ref{lem:average}\\few colors on average};
+  \node[box,right=of avg] (rep) {Lemma~\ref{lem:replace}\\replacing one point};
+  \node[box,right=of rep] (hom) {Lemma~\ref{lem:homogeneous}\\homogeneous levels};
+  \node[box,below=of hom] (prop) {Proposition~\ref{prop:bounded}\\bounded dimension};
+  \node[box,left=of prop] (desc) {Lemma~\ref{lem:cost}\\cost and descent};
+  \node[box,left=of desc] (main) {Theorem~\ref{thm:main}\\$4k+C$};
+  \draw[->] (avg)--(rep); \draw[->] (rep)--(hom); \draw[->] (hom)--(prop);
+  \draw[->] (desc)--(main);
+  \draw[->] (prop) to[bend left=18] (main);
+\end{tikzpicture}
+\caption{Structure of the proof of Theorem~\ref{thm:main}.}
+\label{fig:roadmap}
+\end{figure}
+
+The proof of Theorem~\ref{thm:seven} in Section~\ref{sec:seven} is independent of this. It uses induction on the number of colors for a stronger statement in which some colors contain no fork.
+
+\section{Costs and extremal colorings}
+
+Let $c$ be a coloring of $\B_n$ with any finite number of colors. We call $c$ \emph{$D_6$-free} if it has no monochromatic induced copy of $D_6$. A \emph{fork} in color $b$ consists of six pairwise incomparable sets and a further set that properly contains all six, all seven of color $b$. (Some authors use the word fork for the dual poset, with the common set at the bottom.) A color that occurs in $c$ is \emph{forked} if there is a fork in this color, and an \emph{anchor} otherwise. Let
+\[
+  \cost(c)=\#\{\text{colors that occur}\}+\#\{\text{forked colors}\}.
+\]
+For $A\subseteq[n]$ let $c_A$ be the restriction of $c$ to the sets containing $A$, viewed as a coloring of $\B_{n-|A|}$. Let $L(A)$ be the set of colors that occur in $c$ but not on any set containing $A$. Let $P(A)$ be the set of forked colors that occur on some subset of $A$. Here and below, subsets and supersets of $A$ include $A$ itself. Put
+\[
+  \loss(A)=|L(A)|+|P(A)|.
+\]
+
+\begin{lemma}\label{lem:cost}
+Let $c$ be a $D_6$-free coloring of $\B_n$ and $A\subseteq[n]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The color of $\emptyset$ is an anchor. If $c$ uses at most $k$ colors, then $\cost(c)\le2k-1$.
+\item $\cost(c_A)\le\cost(c)-\loss(A)$.
+\item If six distinct subsets of $A$ have the same size and the same color $b$, then $b\in L(A)\cup P(A)$. If in addition $A$ itself has color $b$, then $b$ is forked.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose there is a fork in the color of $\emptyset$. Its six incomparable sets are nonempty, so together with $\emptyset$ they form a monochromatic induced $D_6$, a contradiction.
+
+(b) The colors that occur in $c_A$ are exactly those that occur in $c$ and are not in $L(A)$. A color that is forked in $c_A$ is forked in $c$. We claim that it is not in $P(A)$. Suppose that $b$ is forked in $c_A$ and that some $X\subseteq A$ has color $b$. All seven sets of the fork contain $A$ and hence $X$. None of the six incomparable sets equals $X$, because $X$ is contained in the other five. So $X$ and the fork form a monochromatic induced $D_6$, a contradiction. Adding the two counts gives (b).
+
+(c) Distinct sets of the same size are incomparable, and six distinct subsets of $A$ of the same size are all proper subsets. This gives the second statement directly. For the first, let $b$ be forked. Then $b\in P(A)$ by definition. Now let $b$ be an anchor and suppose $b\notin L(A)$. Then some $Y\supseteq A$ has color $b$. It contains all six sets, and since these are distinct and of equal size, it contains each of them properly. So there is a fork in color $b$, a contradiction.
+\end{proof}
+
+\begin{definition}
+A coloring $c$ of $\B_r$ is \emph{extremal} if it is $D_6$-free and
+\begin{equation}\label{eq:extremal}
+  2\loss(A)<|A|\qquad\text{for every nonempty }A\subseteq[r].
+\end{equation}
+\end{definition}
+
+The following examples show the definitions at work and explain the number $4$. A short program that follows the definitions confirms them.
+
+\begin{example}\label{ex:one}
+Let $k=1$. The lattice $\B_3$ has no four pairwise incomparable elements, so the coloring of $\B_3$ with one color is $D_5$-free. The color is an anchor and the cost is $1$. No set has positive loss, so the coloring is extremal. In $\B_4$ the empty set, the six $2$-sets and the full set form an induced $D_6$. Hence $R_1(D_5)=R_1(D_6)=4$.
+\end{example}
+
+\begin{example}\label{ex:two}
+Let $k=2$ and color $X\in\B_7$ with $0$ if $|X|\le3$ and with $1$ if $|X|\ge4$, as in Figure~\ref{fig:block}. Color $0$ is an anchor, because a set of size at most $3$ has at most three pairwise incomparable proper subsets. Color $1$ is forked, for instance by six $4$-sets below $[7]$. So the cost is $3$, the largest value allowed by Lemma~\ref{lem:cost}(a), and $7=2\cdot3+1$. Let $A$ be a $4$-set. Color $0$ occurs on no superset of $A$, and the forked color $1$ occurs on $A$ itself. Hence $\loss(A)=2=|A|/2$, so the coloring is not extremal. Passing to $c_A$ lowers the dimension by $4$ and the cost by $2$, and leaves the coloring of Example~\ref{ex:one}.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.42cm]
+  \foreach \r/\n in {0/1,1/7,2/21,3/35} {
+    \pgfmathsetmacro{\w}{0.35+0.09*\n}
+    \draw[fill=gray!15] (-\w,\r-0.32) rectangle (\w,\r+0.32);
+    \node[font=\scriptsize] at (0,\r) {\n};
+    \node[left,font=\scriptsize] at (-4,\r) {$|X|=\r$}; }
+  \foreach \r/\n in {4/35,5/21,6/7,7/1} {
+    \pgfmathsetmacro{\w}{0.35+0.09*\n}
+    \draw[fill=gray!55] (-\w,\r-0.32) rectangle (\w,\r+0.32);
+    \node[font=\scriptsize] at (0,\r) {\n};
+    \node[left,font=\scriptsize] at (-4,\r) {$|X|=\r$}; }
+  \node[right,font=\small] at (4,1.5) {color $0$: anchor, cost $1$};
+  \node[right,font=\small] at (4,5.5) {color $1$: forked, cost $2$};
+\end{tikzpicture}
+\caption{The block coloring of $\B_7$ with two colors. The numbers count the sets of each size.}
+\label{fig:block}
+\end{figure}
+
+In the same way, coloring $\B_{4k-1}$ in blocks of four levels gives cost $2k-1$ and dimension $2(2k-1)+1$. Every $4$-set has loss $2$ when $k\ge2$, so each step of the descent removes one block. Inequality~\eqref{eq:descent} below says that no $D_6$-free coloring exceeds this balance by more than a constant.
+
+\begin{proposition}\label{prop:bounded}
+There is a constant $B$ such that every extremal coloring, with any number of colors, has dimension less than $B$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Proposition~\ref{prop:bounded}]
+For the lower bound, color a set $X\in\B_{4k-1}$ with $\lfloor|X|/4\rfloor$. If $X\subsetneq Y$ have the same color, then $|Y\setminus X|\le3$. The interval between $X$ and $Y$ is then isomorphic to $\B_m$ with $m\le3$ and contains at most three pairwise incomparable sets. So there is no monochromatic induced $D_5$. Restricting the coloring gives the same for every smaller dimension, and hence $R_k(D_5)\ge4k$. Clearly $R_k(D_5)\le R_k(D_6)$, since $D_6$ contains an induced copy of $D_5$.
+
+For the upper bound we show by induction on $n$ that every $D_6$-free coloring $c$ of $\B_n$ satisfies
+\begin{equation}\label{eq:descent}
+  n\le2\cost(c)+B .
+\end{equation}
+If $c$ is extremal, this holds by Proposition~\ref{prop:bounded}. Otherwise there is a nonempty $A$ with $|A|\le2\loss(A)$. The coloring $c_A$ is $D_6$-free, so the induction hypothesis and Lemma~\ref{lem:cost}(b) give
+\[
+  n-|A|\le2\cost(c_A)+B\le2\cost(c)-2\loss(A)+B\le2\cost(c)-|A|+B .
+\]
+This proves~\eqref{eq:descent}. If $c$ uses at most $k$ colors, Lemma~\ref{lem:cost}(a) yields $n\le4k-2+B$. Hence $R_k(D_6)\le4k+B-1$.
+\end{proof}
+
+Sections~\ref{sec:average} to~\ref{sec:eight} prove Proposition~\ref{prop:bounded}. We note a direct consequence of Lemma~\ref{lem:cost}(c) and~\eqref{eq:extremal}.
+
+\begin{corollary}\label{cor:six}
+Let $c$ be an extremal coloring of $\B_r$ and let $A\subseteq[r]$ be nonempty. Suppose that for each of $m$ different colors there are six distinct subsets of $A$ of this color that have the same size. Then $2m<|A|$. \qed
+\end{corollary}
+
+The common size in Corollary~\ref{cor:six} may depend on the color.
+
+\section{Few colors on average}\label{sec:average}
+
+\begin{lemma}\label{lem:average}
+Let $c$ be an extremal coloring of $\B_r$ and let $2\le i\le t<r$. Let $X$ be a uniformly random $t$-subset of $[r]$ and let $N_i(X)$ be the number of colors on the $i$-subsets of $X$. Then $\E N_i(X)\le6t$.
+\end{lemma}
+
+\begin{proof}
+Take a uniformly random ordering of $[r]$ and let $X_l$ be the set of its first $l$ elements, so that we may take $X=X_t$. Say that a color $b$ is \emph{alive} at $Y$ if some superset of $Y$ has color $b$. A color that is alive at $Y$ is alive at every subset of $Y$.
+
+Let $S$ be the set of anchors other than the color of $[r]$. Consider the colors on the $i$-subsets of $X_t$. Those that are forked lie in $P(X_t)$ and those that are not alive at $X_t$ lie in $L(X_t)$. By~\eqref{eq:extremal} there are fewer than $t/2$ of these. The color of $[r]$ accounts for at most one more. Every other color on an $i$-subset of $X_t$ belongs to $S$ and is alive at $X_t$, and we bound the number of these colors by the number of $i$-subsets that carry them. Given the set $X_t$, the set $X_i$ is a uniformly random $i$-subset of it. Therefore
+\begin{equation}\label{eq:split}
+  \E N_i(X_t)\le\frac t2+1+\binom ti a_t,
+  \qquad a_l:=\sum_{b\in S}\Prob\bigl(c(X_i)=b\text{ and } b\text{ is alive at }X_l\bigr)\quad(i\le l\le r).
+\end{equation}
+No color in $S$ is alive at $X_r=[r]$, so $a_r=0$. Let $g_l$ be the expected number of colors in $S$ that are not alive at $X_l$. These colors lie in $L(X_l)$, so $0\le g_l\le l/2$ by~\eqref{eq:extremal}.
+
+Let $i\le l<r$ and $b\in S$, and let $F_{b,l}$ be the event that $b$ is alive at $X_l$ but not at $X_{l+1}$. It depends only on $X_l$ and $X_{l+1}$. Given these two sets, $X_i$ is a uniformly random $i$-subset of $X_l$. If $b$ is alive at $X_l$, then $b\notin L(X_l)$, and $b\notin P(X_l)$ because $b$ is an anchor. By Lemma~\ref{lem:cost}(c) at most five $i$-subsets of $X_l$ have color $b$. Hence
+\[
+  a_l-a_{l+1}=\sum_{b\in S}\Prob\bigl(c(X_i)=b\text{ and }F_{b,l}\bigr)
+  \le\frac5{\binom li}\sum_{b\in S}\Prob(F_{b,l})=5u_l\,(g_{l+1}-g_l),\qquad u_l:=\binom li^{-1}.
+\]
+We sum over $l=t,\dots,r-1$ and then sum by parts. Since $u_l$ is nonincreasing in $l$, $g_t\ge0$ and $g_l\le l/2$, we get
+\begin{align*}
+  \frac{a_t}5&\le\sum_{l=t}^{r-1}u_l(g_{l+1}-g_l)
+   =g_ru_{r-1}-g_tu_t+\sum_{l=t+1}^{r-1}g_l(u_{l-1}-u_l)\\
+  &\le\frac12\Bigl(r\,u_{r-1}+\sum_{l=t+1}^{r-1}l\,(u_{l-1}-u_l)\Bigr)
+   =\frac12\Bigl(t\,u_t+\sum_{l=t}^{r-1}u_l\Bigr).
+\end{align*}
+For $i\ge2$ put $v_l=\dfrac{l}{(i-1)\binom li}$. Since $\binom{l+1}i=\frac{l+1}{l+1-i}\binom li$, we have
+\[
+  v_l-v_{l+1}=\frac{l-(l+1-i)}{(i-1)\binom li}=u_l .
+\]
+So the last sum telescopes and is at most $v_t\le t\,u_t$. This gives $a_t\le5t\,u_t$. Inserting it in~\eqref{eq:split} yields $\E N_i(X_t)\le t/2+1+5t\le6t$, because $t\ge2$.
+\end{proof}
+
+\section{Replacing one point in many sets at once}\label{sec:replace}
+
+For an injective map $w\colon[M]\to[r]$ and $E\subseteq[M]$ write $w(E)$ for the image of $E$. We think of $[M]$ as a set of positions and of $w$ as a sequence of distinct points. An \emph{edge} is a set $E\subseteq[M]$ with $2\le|E|\le7$.
+
+\begin{lemma}\label{lem:replace}
+For every $M\ge7$ there is a number $r_0$ such that the following holds for every extremal coloring $c$ of $\B_r$ with $r\ge r_0$. There are an injective map $w\colon[M]\to[r]$, a map $\sigma$ that assigns to each edge $E$ a position $\sigma(E)\in E$, and for each position $p$ five distinct points $z_{p,1},\dots,z_{p,5}\in[r]\setminus w([M])$, such that
+\[
+  c\bigl(w(E\setminus\{p\})\cup\{z_{p,s}\}\bigr)=c\bigl(w(E)\bigr)
+  \qquad\text{for all edges $E$ with }\sigma(E)=p\text{ and all }1\le s\le5 .
+\]
+\end{lemma}
+
+The point is that the same five points serve all edges assigned to $p$.
+
+\begin{proof}
+Let $H$ be the number of edges and put
+\[
+  t=100H+1,\qquad J=16Ht^7,\qquad V=(J+1)^H,\qquad r_0=\max\{2t,40MV\}.
+\]
+Let $r\ge r_0$. For $x\subseteq[r]$ with $2\le|x|\le7$ and $q\in x$ let $K(x,q)$ be the set of all $y\in[r]\setminus(x\setminus\{q\})$ with $c\bigl((x\setminus\{q\})\cup\{y\}\bigr)=c(x)$. Call $x$ \emph{good} if $|K(x,q)|\ge r/J$ for some $q\in x$, and \emph{bad} otherwise.
+
+\emph{Claim. For $2\le i\le7$ a uniformly random $i$-subset of $[r]$ is bad with probability less than $1/(4H)$.}
+Choose a uniformly random injective map $\eta\colon[t]\to[r]$ and let $I=\{1,\dots,i\}$. We bound the probability that $\eta(I)$ is bad. First consider the event that the color of $\eta(I)$ occurs on no other $i$-subset of $\eta([t])$. The number of $i$-subsets of $\eta([t])$ with this property is at most the number of colors on $i$-subsets of $\eta([t])$. By symmetry and Lemma~\ref{lem:average} the probability of this event is at most
+\[
+  \frac{6t}{\binom ti}\le\frac{6t}{\binom t2}=\frac{12}{t-1},
+\]
+where we used $2\le i\le7\le t-2$. If the event does not occur, there is an $i$-set $I'\subseteq[t]$ with $I'\ne I$ and $c(\eta(I'))=c(\eta(I))$. Fix $I'$ and a position $q\in I\setminus I'$, and condition on all values $\eta(s)$ with $s\ne q$. This determines the color $\beta=c(\eta(I'))$ and the set
+\[
+  T=\bigl\{z\in[r]\setminus \eta(I\setminus\{q\}) : c\bigl(\eta(I\setminus\{q\})\cup\{z\}\bigr)=\beta\bigr\} .
+\]
+If $\eta(I)$ is bad and has color $\beta$, then $T=K(\eta(I),\eta(q))$ has fewer than $r/J$ elements, and $\eta(q)\in T$. Since $\eta(q)$ is uniformly distributed on $r-t+1\ge r/2$ values, this has probability at most $2/J$. Summing over at most $\binom ti\le t^7$ sets $I'$, we see that $\eta(I)$ is bad with probability at most
+\[
+  \frac{12}{t-1}+\frac{2t^7}J=\frac{12}{100H}+\frac1{8H}=\frac{49}{200H}<\frac1{4H},
+\]
+which proves the claim.
+
+Now let $w\colon[M]\to[r]$ be a uniformly random injective map. If $w(E)$ is good, let $\sigma_w(E)$ be the least position $p\in E$ with $|K(w(E),w(p))|\ge r/J$. For each position $p$ define a vector $\nu_p(w)$ with one entry for each edge $E$. The entry is $c(w(E))$ if $w(E)$ is good and $\sigma_w(E)=p$, and it is a symbol $*$ otherwise.
+
+Fix $p$ and the restriction of $w$ to $[M]\setminus\{p\}$. There remain $r-M+1\ge r/2$ possible values for $w(p)$. We bound the number of vectors $\nu_p(w)$ that arise. Consider the entry for an edge $E$. If $p\notin E$, the entry is $*$. If $p\in E$ and a color $\beta$ arises as an entry, then at least $r/J$ points $y\notin w(E\setminus\{p\})$ satisfy $c(w(E\setminus\{p\})\cup\{y\})=\beta$. These sets of points are disjoint for different $\beta$, so at most $J$ colors arise. Altogether there are at most $V$ vectors. Each vector that arises from at most five values of $w(p)$ accounts for at most five of them, so at most $5V$ values are of this kind. Hence, conditionally on the restriction of $w$ to $[M]\setminus\{p\}$, the probability that $\nu_p(w)$ arises from at most five values of $w(p)$ is at most $5V/(r/2)=10V/r\le1/(4M)$. Averaging over the restriction gives the same bound without the condition.
+
+By the claim and the union bound, with probability at least $1-\frac14-\frac14>0$ all sets $w(E)$ are good and for every $p$ the vector $\nu_p(w)$ arises from at least six values of $w(p)$. Fix such a map $w$ and let $\sigma=\sigma_w$. For each $p$ let $z_{p,1},\dots,z_{p,5}$ be five values other than $w(p)$ that give the same vector while $w$ stays fixed on $[M]\setminus\{p\}$. They lie outside $w([M])$. If $\sigma(E)=p$, then the entry for $E$ is $c(w(E))$. Since it does not change when $w(p)$ is replaced by $z_{p,s}$, we get the required equation.
+\end{proof}
+
+\section{Homogeneous levels}\label{sec:homogeneous}
+
+\begin{lemma}\label{lem:homogeneous}
+There is a number $M$ with the following property. Let $c$ be an extremal coloring of $\B_r$ for which $w$, $\sigma$ and the points $z_{p,s}$ exist as in Lemma~\ref{lem:replace} for this $M$. Then there is an $8$-set $Y\subseteq[r]$ such that for each $i$ with $2\le i\le7$ all $i$-subsets of $Y$ have the same color.
+\end{lemma}
+
+\begin{proof}
+Let $U=\{p_1<\dots<p_8\}$ be an $8$-subset of $[M]$. We record the following data for each $i$ with $2\le i\le7$.
+\begin{itemize}
+\item The index $j\in\{1,\dots,i\}$ with $\sigma(\{p_1,\dots,p_i\})=p_j$.
+\item For each $\ell\in\{1,\dots,i\}$ one bit, which is $1$ if the two sets obtained from $\{p_1,\dots,p_{i+1}\}$ by deleting $p_\ell$ and by deleting $p_{\ell+1}$ have images under $w$ of the same color, and $0$ otherwise.
+\end{itemize}
+There are at most $\prod_{i=2}^7i2^i$ possible records. By Ramsey's theorem there is an $M$, which we fix, such that some $33$-subset of $[M]$ has the same record on all its $8$-subsets. Let $Q$ consist of the $25$ smallest elements of this subset. Every subset of $Q$ with at most $8$ elements is an initial segment of an $8$-subset of the $33$ elements. So there are fixed indices $j_i$ and bits $\varepsilon_{i,\ell}$ for which the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item If $E\subseteq Q$ and $2\le|E|=i\le7$, then $\sigma(E)$ is the $j_i$-th element of $E$.
+\item Let $2\le i\le7$ and $1\le\ell\le i$, and let $E,E'\subseteq Q$ be different sets of size $i$ that agree except in their $\ell$-th elements. Then $w(E)$ and $w(E')$ have the same color if and only if $\varepsilon_{i,\ell}=1$.
+\end{enumerate}
+For (ii) note that $E\cup E'$ has $i+1$ elements, and that $E$ and $E'$ arise from it by deleting its $(\ell+1)$-st and its $\ell$-th element, in one order or the other.
+
+We claim that all bits $\varepsilon_{i,\ell}$ are $1$. Fix $i$ and write $j=j_i$.
+
+Suppose first that $\varepsilon_{i,\ell}=0$ for some $\ell\ne j$. Choose $i-1$ fixed elements of $Q$ and a block of $14$ further elements that all lie in the $\ell$-th place relative to the fixed ones. This gives $14$ sets $E_1,\dots,E_{14}$ of size $i$ that differ only in their $\ell$-th element. By (ii) their images have $14$ different colors. By (i) they all have the same assigned position $p=\sigma(E_m)$, which is one of the fixed elements. Hence for each $m$ the six sets $w(E_m)$ and $w(E_m\setminus\{p\})\cup\{z_{p,s}\}$ with $1\le s\le5$ are distinct, have size $i$ and have the same color. All these sets lie in a set $A$ with $|A|=(i-1)+14+5\le25$. Corollary~\ref{cor:six} gives $28<25$, a contradiction.
+
+So $\varepsilon_{i,\ell}=1$ for all $\ell\ne j$. Suppose that $\varepsilon_{i,j}=0$. Since $i\ge2$, we can fix some $\ell\ne j$. Choose $i-2$ fixed elements of $Q$, a block of $14$ elements for the $j$-th place and a disjoint block of $6$ elements for the $\ell$-th place, in the correct order. This uses $i+18\le25$ elements. By (ii) the color of the image of such a set does not depend on the element in the $\ell$-th place, and it differs for different elements in the $j$-th place. So there are $14$ colors, each of which occurs on six sets of size $i$, all inside a set $A$ with $|A|=i+18\le25$. Again Corollary~\ref{cor:six} gives $28<25$, a contradiction. This proves the claim.
+
+Let $q_1<\dots<q_{25}$ be the elements of $Q$ and let $E=\{e_1<\dots<e_i\}\subseteq Q$. Replace $e_1$ by $q_1$, then $e_2$ by $q_2$, and so on. Since $e_\ell\ge q_\ell$, the order is preserved and each step changes at most the $\ell$-th element of the current set. By (ii) and the claim the color of the image never changes. So all $i$-subsets of $Q$ have images of the same color, for $2\le i\le7$. We take $Y=w(\{q_1,\dots,q_8\})$.
+\end{proof}
+
+\section{Eight points}\label{sec:eight}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bounded}]
+Let $M$ be as in Lemma~\ref{lem:homogeneous}. We may assume $M\ge7$, since every larger number $M'$ has the same property: restrict $w$ to $[M]$, and $\sigma$ to the edges contained in $[M]$. Let $B=r_0$ be the number from Lemma~\ref{lem:replace} for this $M$. Neither number depends on the coloring or on the number of colors. Suppose that there is an extremal coloring $c$ of $\B_r$ with $r\ge B$, and take the $8$-set $Y$ from Lemma~\ref{lem:homogeneous}. Let $\beta_i$ be the common color of the $i$-subsets of $Y$, for $2\le i\le7$. Choose sets $A_2\subset A_4\subset A_6\subset A_7\subset A_8=Y$ with $|A_m|=m$. We use~\eqref{eq:extremal} and Lemma~\ref{lem:cost}(c) for these sets.
+
+\begin{itemize}
+\item By~\eqref{eq:extremal}, $\loss(A_2)=0$. The color $\beta_2$ occurs on $A_2$. If it were forked, it would lie in $P(A_2)$. So $\beta_2$ is an anchor.
+\item We have $\loss(A_4)\le1$. The six pairs in $A_4$ have color $\beta_2$, so $\beta_2$ contributes to $\loss(A_4)$. If $\beta_4=\beta_2$, then $\beta_2$ would be forked, since $A_4$ has color $\beta_4$. So $\beta_4\ne\beta_2$. If $\beta_4$ were forked, it would lie in $P(A_4)$ and we would have $\loss(A_4)\ge2$. So $\beta_4$ is an anchor.
+\item We have $\loss(A_6)\le2$. The $15$ pairs and the $15$ four-element subsets of $A_6$ show that $\beta_2$ and $\beta_4$ both contribute to $\loss(A_6)$ and that $\beta_6\notin\{\beta_2,\beta_4\}$. If $\beta_6$ were forked, we would have $\loss(A_6)\ge3$. So $\beta_6$ is an anchor.
+\item The set $A_7$ contains $21$ pairs, $35$ four-element sets and $7$ six-element sets. If $\beta_7$ were one of the anchors $\beta_2,\beta_4,\beta_6$, this color would be forked. So $\beta_7$ is a fourth color.
+\end{itemize}
+Thus $\beta_2,\beta_4,\beta_6,\beta_7$ are four different colors. They occur on $28$, $70$, $28$ and $8$ subsets of $A_8$ of size $2$, $4$, $6$ and $7$, respectively. Corollary~\ref{cor:six} gives $8<|A_8|=8$, a contradiction.
+\end{proof}
+
+\section{At most seven colors}\label{sec:seven}
+
+In this section we prove Theorem~\ref{thm:seven}. The lower bound was shown in the proof of Theorem~\ref{thm:main}. For the upper bound, parts of the argument are finite case analyses that we do not print. For those the Lean source is the proof. We say so at each place.
+
+\subsection{Anchors}\label{sub:anchors}
+As before, an anchor is a color without a fork. We say \emph{above $X$} for the sets that properly contain $X$. They correspond to the nonempty subsets of a set with $n-|X|$ points. If $X$ has color $t$ in a $D_6$-free coloring, then there is no fork of color $t$ above $X$, so $t$ is an anchor above $X$. This is the reason for the following statement, in which $2\le b\le k$ and the empty set receives no color.
+
+\begin{quote}
+$\mathrm{A}(k,b)$: Let $n\ge4k+3-2b$. There is no coloring of the nonempty subsets of $[n]$ with $k$ given colors that has no monochromatic induced $D_6$ and in which $b$ of the given colors contain no fork.
+\end{quote}
+
+The given colors need not all occur. It suffices to consider $n=4k+3-2b$, since we can restrict a coloring to the subsets of a smaller set. We write $R_k$ for $R_k(D_6)$. We say that a color is \emph{blocked} by $X$ if it occurs on six pairwise incomparable nonempty proper subsets of $X$. If an anchor is blocked by $X$, it occurs neither on $X$ nor on any superset of $X$.
+
+Figure~\ref{fig:seven} shows the order in which the statements are proved. The arguments that we print are Lemma~\ref{lem:three}, which goes from three anchors to two, and Lemma~\ref{lem:local}, which reduces $\mathrm{A}(7,3)$ to a finite statement about $24$ points.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=6mm and 6mm, >={Stealth[length=2mm]},
+  box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt},
+  comp/.style={box,fill=gray!15}]
+  \node[comp] (w) {chain weights\\(Lemma~\ref{lem:chain})};
+  \node[comp,right=of w] (a63) {$\mathrm{A}(6,3)$, $\mathrm{A}(5,2)$};
+  \node[box,right=of a63] (a62) {$\mathrm{A}(6,2)$};
+  \node[box,right=of a62] (r6) {$R_6\le24$};
+  \node[comp,below=of w] (loc) {local exclusion\\on $24$ points};
+  \node[comp,right=of loc] (a74) {$\mathrm{A}(7,4)$};
+  \node[box,right=of a74] (a73) {$\mathrm{A}(7,3)$};
+  \node[box,right=of a73] (a72) {$\mathrm{A}(7,2)$};
+  \node[box,right=of a72] (r7) {$R_7\le28$};
+  \draw[->] (w)--(a63); \draw[->] (a63)--(a62); \draw[->] (a62)--(r6);
+  \draw[->] (w)--(a74); \draw[->] (a74)--(a73); \draw[->] (a63)--(a73);
+  \draw[->] (loc) to[bend right=22] (a73); \draw[->] (a73)--(a72); \draw[->] (a62)--(a72);
+  \draw[->] (a72)--(r7); \draw[->] (a62)--(r7); \draw[->] (a63) to[bend left=28] (r6);
+\end{tikzpicture}
+\caption{Structure of the proof of Theorem~\ref{thm:seven}. The statements in gray boxes are proved only in the Lean source, except for Lemma~\ref{lem:chain} itself. The bounds $R_j\le4j$ for smaller $j$ are also used.}
+\label{fig:seven}
+\end{figure}
+
+\begin{lemma}\label{lem:diagonal}
+Let $k\in\{6,7\}$. If $\mathrm{A}(k,2)$ and $\mathrm{A}(k-1,2)$ hold and $R_j\le4j$ for all $j<k$, then $R_k\le4k$.
+\end{lemma}
+
+\begin{proof}[Sketch of proof]
+Suppose that there is a $D_6$-free coloring of $\B_{4k}$ with $k$ colors, and call the color of $\emptyset$ red. If a singleton $\{x\}$ had another color, then red and this color would be two anchors on the sets that properly contain $\{x\}$, in dimension $4k-1$. This contradicts $\mathrm{A}(k,2)$. So all singletons are red. Next, let $W$ be a $5$-set such that two different colors other than red occur on subsets of $W$. A proper superset of $W$ contains six red singletons, so it is not red, since otherwise there would be a red $D_6$ with minimum $\emptyset$. Hence only $k-1$ colors occur above $W$, two of them are anchors there, and the dimension is $4k-5$. This contradicts $\mathrm{A}(k-1,2)$. So the subsets of a $5$-set have at most one color besides red, and by symmetry the same holds for complements. From here a case distinction and a count of pairs, triples and $5$-sets lead to a contradiction. The details are in the Lean source.
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+Let $k\in\{6,7\}$. If $\mathrm{A}(k,3)$ and $\mathrm{A}(k-1,2)$ hold and $R_{k-2}\le4(k-2)$, then $\mathrm{A}(k,2)$ holds.
+\end{lemma}
+
+\begin{proof}
+Suppose that there is a coloring as in $\mathrm{A}(k,2)$ with $n=4k-1$.
+
+\emph{Every singleton and every pair has one of the two anchor colors.} Otherwise there is a nonempty set $X$ with at most two elements whose color is not an anchor. Above $X$ this color is a third anchor, and the dimension is at least $4k-3$. This contradicts $\mathrm{A}(k,3)$.
+
+\emph{There is a majority color.} Let $S$ be a $7$-set. The sets containing $S$ form a lattice of dimension $4(k-2)$. Since $R_{k-2}\le4(k-2)$, at least one anchor $m$ occurs on it. As $m$ contains no fork, at most five pairs and at most five $4$-sets in $S$ have color $m$. The other anchor therefore has at least $16$ of the $21$ pairs in $S$. Let $S'$ be a $7$-set with $|S\cap S'|=6$. At least $10$ of these $16$ pairs lie in $S'$, so the other anchor also has the majority of pairs in $S'$. Any two $7$-sets are connected by exchanging one point at a time. Hence there is one anchor $m$, the minority color, that has at most five pairs and at most five $4$-sets in every $7$-set.
+
+\emph{A $4$-set $F$ without a pair of color $m$ has color $m$.} All six pairs in $F$ have the majority color. This color is blocked by $F$ and does not occur on $F$ or above $F$. If $F$ had a color other than $m$, there would be two anchors above $F$, namely $m$ and the color of $F$, among $k-1$ colors in dimension $4k-5=4(k-1)-1$. This contradicts $\mathrm{A}(k-1,2)$.
+
+\emph{Counting.} Since $n\ge23$, we can choose $20$ points. Consider the graph of the pairs of color $m$ on these points. Every seven points span at most five edges. So a component has at most six vertices, because a connected graph with more vertices contains a tree with seven vertices and six edges. A component also has at most five edges. Hence the number of edges is at most $\frac54$ times the number of vertices in each component, and there are at most $25$ edges in total. Each edge lies in $\binom{18}2=153$ of the $\binom{20}4=4845$ four-element sets. So at least $4845-25\cdot153=1020$ of these sets contain no edge, and all of them have color $m$. On the other hand, at most $5$ of the $35$ four-element subsets of each $7$-set have color $m$, and averaging over all $7$-sets gives at most $4845/7<693$ such sets. This is a contradiction.
+\end{proof}
+
+\subsection{Three anchors and seven colors}
+Suppose that there is a coloring as in $\mathrm{A}(7,3)$ with $n=25$. We forget the four ordinary colors and keep only which sets have one of the three anchors $1,2,3$. Let $f(X)\in\{1,2,3\}$ be the color of $X$ if $X$ is nonempty and its color is one of these three anchors, and let $f(X)=*$ otherwise. For $f$ and $t\in\{1,2,3\}$ we use the word blocked as above.
+
+\begin{lemma}\label{lem:local}
+Assume $\mathrm{A}(7,4)$, $\mathrm{A}(6,3)$, $\mathrm{A}(5,2)$, $R_4\le16$ and $R_5\le20$. Then $f$ satisfies the following rules for all $X\subseteq[25]$ and all $t\in\{1,2,3\}$.
+\begin{enumerate}[label=\textup{(L\arabic*)}]
+\item If $t$ is blocked by $X$, then $f(X)\ne t$.
+\item If $1\le|X|\le2$, then $f(X)\ne*$.
+\item If $|X|\le4$ and $t$ is blocked by $X$, then $f(X)\in\{1,2,3\}\setminus\{t\}$.
+\item If $|X|\le6$ and two different anchors are blocked by $X$, then $f(X)$ is the third one.
+\item If $|X|\le9$, then some anchor is not blocked by $X$.
+\item If $|X|\le5$, then at least two anchors are not blocked by $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The empty set satisfies all rules, since it blocks no color. Let $X$ be nonempty. (L1) holds because an anchor contains no fork. For (L2) to (L4) suppose that $f(X)=*$. Then the color of $X$ is a further anchor above $X$. In (L2) this gives four anchors among seven colors in dimension at least $23$, contrary to $\mathrm{A}(7,4)$. In (L3) the color $t$ does not occur above $X$. There remain six colors, among them two of the old anchors and the color of $X$, in dimension at least $21$, contrary to $\mathrm{A}(6,3)$. In (L4) there remain five colors, among them the third anchor and the color of $X$, in dimension at least $19$, contrary to $\mathrm{A}(5,2)$. Together with (L1) this proves (L2) to (L4). For (L5) note that $X$ and the sets above it form a lattice of dimension at least $16$. Since $R_4\le16$, the four ordinary colors do not suffice, so some anchor occurs on $X$ or above $X$. It is not blocked by $X$. For (L6) let $s$ be an anchor. The dimension is at least $20$ and $R_5\le20$, so the four ordinary colors and $s$ do not suffice. Hence an anchor other than $s$ occurs on $X$ or above $X$. Since $s$ was arbitrary, two anchors are not blocked by $X$.
+\end{proof}
+
+\begin{theorem}[local exclusion]\label{thm:local}
+There is no map $f$ from the subsets of a set with $24$ elements to $\{1,2,3,*\}$ that satisfies \textup{(L1)} to \textup{(L6)}.
+\end{theorem}
+
+The rules pass to subsets of the ground set. So Theorem~\ref{thm:local} and Lemma~\ref{lem:local} imply $\mathrm{A}(7,3)$. The proof of Theorem~\ref{thm:local} is computer-assisted and is contained in the Lean source. It proceeds as follows.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item One of the three colors has at least $19$ of the $36$ pairs in every $9$-set, and each of the other two has at most $12$. This is the main case analysis on nine points.
+\item Every $10$-set contains pairs of all three colors.
+\item Let $t$ be one of the two minority colors and consider the graph of its pairs. A search on eleven points together with counting shows that at most eight points are pairwise nonadjacent.
+\item Small configurations are excluded in this graph. It follows that a set with at most $s$ pairwise nonadjacent points has at most $3s$ points for $s\le8$, and that equality forces the graph to be a disjoint union of triangles.
+\item With $24=3\cdot8$ points, both minority colors split the point set into triangles. Two triangles of each color can be found on at most nine points. These points contain at least six pairs of each minority color, and by step 1 at least $19$ pairs of the third color. So all three colors are blocked, contrary to (L5).
+\end{enumerate}
+The case analyses in steps 1 to 4 are given to Lean as explicit decision trees, which its kernel checks.
+
+\subsection{Chain weights}
+The remaining statements $\mathrm{A}(5,2)$, $\mathrm{A}(6,3)$, $\mathrm{A}(7,4)$ and those for fewer colors reduce to colorings of $\B_d$ without $\emptyset$ and $[d]$ in which some colors are restricted from below, some from above. The main tool is a weighted count along a random maximal chain. We state it and give one example, so that a reader can recompute the certificates.
+
+Consider a $D_6$-free coloring of all subsets of $[d]$ except $\emptyset$ and $[d]$. A \emph{lower anchor} is a color without a fork. An \emph{upper anchor} is a color without a dual fork, that is, no six pairwise incomparable sets of this color properly contain a common set of this color. A \emph{common anchor} is a color without six pairwise incomparable sets. It is counted among both the lower and the upper anchors. For weights $w_0,\dots,w_d\ge0$ with $w_0=w_d=0$ and $0\le i\le j\le d$ put
+\[
+  F(i,j)=\sum_{r=i}^{j}w_r\min\Bigl\{1,\;5\Big/\tbinom{j-i}{r-i}\Bigr\}.
+\]
+
+\begin{lemma}\label{lem:chain}
+Suppose that such a coloring uses at most $k$ colors, of which $l$ are given as lower and $h$ as upper anchors, and that exactly $s$ colors are given as both and are common anchors. Then
+\[
+  \sum_{r}w_r\le s\,F(0,d)+(l-s)\max_jF(0,j)+(h-s)\max_iF(i,d)+(k-l-h+s)\max_{i\le j}F(i,j).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a uniformly random maximal chain $\emptyset=X_0\subset X_1\subset\dots\subset X_d=[d]$. Every $X_r$ with $0<r<d$ has a color, so $\sum_rw_r$ is the sum over the colors $b$ of the expectation of the total weight of the ranks $r$ where $X_r$ has color $b$. For an ordinary color condition on the first and the last set $X_i\subseteq X_j$ of color $b$ on the chain. Given these two sets, the part of the chain between them is uniformly distributed. For $i<r<j$ at most five sets of size $r$ between $X_i$ and $X_j$ have color $b$, since six would give a $D_6$. So $X_r$ has color $b$ with conditional probability at most $\min\{1,5/\binom{j-i}{r-i}\}$, and the expected weight is at most $F(i,j)$. For a lower anchor we condition only on the last set $X_j$. At most five sets of each size below $X_j$ have color $b$, which gives $F(0,j)$. Upper anchors give $F(i,d)$ in the same way, and for a common color at most five sets of each size have color $b$ in total, which gives $F(0,d)$.
+\end{proof}
+
+\begin{example}\label{ex:weights}
+Let $k=5$, $d=12$, $l=4$, $h=3$ and $s=2$. Then no ordinary color is left, since $k-l-h+s=0$. Take the weights
+\begin{center}\small
+\begin{tabular}{@{}l*{13}{c}@{}}
+\toprule
+$r$ & 0&1&2&3&4&5&6&7&8&9&10&11&12\\
+$w_r$ & 0&0&1&3&1&2&2&2&1&2&3&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+with sum $17$. Here $F(0,12)=\frac{437}{924}$. The maximum of $F(0,j)$ is $F(0,6)=\frac{61}{12}$, and the maximum of $F(i,12)$ is $F(6,12)=\frac{11}2$. The right-hand side of Lemma~\ref{lem:chain} is
+\[
+  2\cdot\tfrac{437}{924}+2\cdot\tfrac{61}{12}+\tfrac{11}2=\tfrac{7675}{462}\approx16.61<17 .
+\]
+So there is no such coloring. This is one of the certificates in the Lean source.
+\end{example}
+
+Some cases are not settled by weights alone. There we first use a smaller case to show that no further colors occur on the lowest or highest ranks, or we use further counting arguments that are only in the Lean source. These are a count on $17$ points for $\mathrm{A}(5,3)$ and $\mathrm{A}(6,4)$, one on $21$ points for $\mathrm{A}(6,3)$ and $\mathrm{A}(7,4)$, and a longer one on $18$ points for $\mathrm{A}(6,3)$. Table~\ref{tab:anchors} lists the statements and where they are proved.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Dimension & Lean module\\
+\midrule
+$\mathrm{A}(3,3)$, $\mathrm{A}(5,4)$ & $9$, $15$ & \texttt{Anker}\\
+$\mathrm{A}(2,2)$, $\mathrm{A}(3,2)$, $\mathrm{A}(4,2)$, $\mathrm{A}(4,3)$ & $7$, $11$, $15$, $13$ & \texttt{Anker2}\\
+$\mathrm{A}(5,3)$, $\mathrm{A}(6,4)$ & $17$, $19$ & \texttt{Anker3}\\
+$\mathrm{A}(5,2)$ & $19$ & \texttt{Anker52}\\
+$\mathrm{A}(6,3)$, $\mathrm{A}(7,4)$ & $21$, $23$ & \texttt{Anker4}, \texttt{Sieben}\\
+$\mathrm{A}(6,2)$, $\mathrm{A}(7,2)$, Lemma~\ref{lem:three} & $23$, $27$ & \texttt{Zwanzig}, \texttt{Sieben}\\
+Lemma~\ref{lem:local} & $25$ & \texttt{Lokal17}, \texttt{Dreier}\\
+Lemma~\ref{lem:chain} & any & \texttt{Haupt}\\
+Example~\ref{ex:weights} & $12$ & \texttt{Fuenf}\\
+Theorem~\ref{thm:local} & $24$ points & \texttt{DrittSchluss}, \texttt{DrittBaum}\\
+Lemma~\ref{lem:diagonal} & $24$, $28$ & \texttt{Diagonale}\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\caption{The parts of the proof of Theorem~\ref{thm:seven} in the Lean source.}
+\label{tab:anchors}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+The cases $k\le5$ are contained in the Lean source. They use $\mathrm{A}(j,2)$ for $j\le5$, chain weights for $k=4,5$ and separate arguments for $k\le3$. We have $\mathrm{A}(5,2)$, $\mathrm{A}(6,3)$ and $\mathrm{A}(7,4)$ from the Lean source. Lemma~\ref{lem:three} with $k=6$ gives $\mathrm{A}(6,2)$, and Lemma~\ref{lem:diagonal} gives $R_6\le24$. Lemma~\ref{lem:local} and Theorem~\ref{thm:local} give $\mathrm{A}(7,3)$. Lemma~\ref{lem:three} with $k=7$ gives $\mathrm{A}(7,2)$, and Lemma~\ref{lem:diagonal} gives $R_7\le28$.
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+
+Theorems~\ref{thm:main} and~\ref{thm:seven} and the limits have been verified in Lean~4 (version 4.37.1) with Mathlib (version 4.37.1). The formal statements use the following poset and otherwise only notions from Mathlib. A copy is an order embedding (\(\hookrightarrow\)\texttt{o}) into \texttt{Finset (Fin n)}, ordered by inclusion.
+{\small
+\begin{alltt}
+inductive D (j : \(\mathbb{N}\)) where
+  | bot : D j
+  | mid : Fin j \(\to\) D j
+  | top : D j
+
+instance : PartialOrder (D j) where
+  le a b := a = bot \(\lor\) b = top \(\lor\) a = b
+  ...
+\end{alltt}
+}
+\noindent Theorem~\ref{thm:main} reads as follows (\emph{Hauptsatz} is German for main theorem).
+{\small
+\begin{alltt}
+theorem hauptsatz : \(\exists\) B : \(\mathbb{N}\), \(\forall\) k : \(\mathbb{N}\), 1 \(\le\) k \(\to\) \(\exists\) a b : \(\mathbb{N}\),
+    IsLeast \{n | \(\forall\) c : Finset (Fin n) \(\to\) Fin k,
+      \(\exists\) f : D 5 \(\hookrightarrow\)o Finset (Fin n), \(\exists\) t, \(\forall\) x, c (f x) = t\} a \(\land\)
+    IsLeast \{n | \(\forall\) c : Finset (Fin n) \(\to\) Fin k,
+      \(\exists\) f : D 6 \(\hookrightarrow\)o Finset (Fin n), \(\exists\) t, \(\forall\) x, c (f x) = t\} b \(\land\)
+    4 * k \(\le\) a \(\land\) a \(\le\) b \(\land\) b \(\le\) 4 * k + B
+\end{alltt}
+}
+\noindent The theorem \texttt{grenzwert} states that both quotients tend to $4$. Theorem~\ref{thm:seven} is the following statement.
+{\small
+\begin{alltt}
+theorem exact_values (k : \(\mathbb{N}\)) (_ : 1 \(\le\) k) (le : k \(\le\) 7) :
+    IsLeast \{n | \(\forall\) c : Finset (Fin n) \(\to\) Fin k,
+      \(\exists\) f : D 5 \(\hookrightarrow\)o Finset (Fin n), \(\exists\) t, \(\forall\) x, c (f x) = t\} (4 * k) \(\land\)
+    IsLeast \{n | \(\forall\) c : Finset (Fin n) \(\to\) Fin k,
+      \(\exists\) f : D 6 \(\hookrightarrow\)o Finset (Fin n), \(\exists\) t, \(\forall\) x, c (f x) = t\} (4 * k)
+\end{alltt}
+}
+\noindent The proofs use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In particular, no computation is trusted to compiled code. All searches are evaluated by the Lean kernel. The files with search trees and tables were written by programs, but how they were found plays no role for their correctness.
+
+The proof of Theorem~\ref{thm:main} consists of ten files with about 2300 lines. It follows the argument in the text, with small differences. Probabilities are replaced by sums over all permutations of $[r]$, the constants are different, and the version of Ramsey's theorem for $s$-sets that we need is proved from scratch. Lean asserts only that a constant exists. It does not check the values of $t$, $J$, $V$ and $r_0$ in Section~\ref{sec:replace} or the numbers $25$ and $33$ in Section~\ref{sec:homogeneous}. The proof of Theorem~\ref{thm:seven} consists of 93 further files with about 47\,000 lines, most of them generated trees and tables.
+
+Table~\ref{tab:trust} summarizes what supports each statement. Once the compiled Mathlib files are in place, a clean build took under five minutes on a six-core desktop computer, and the independent replay with \texttt{leanchecker} about 15 minutes. \todo{public archive with the Lean source and a DOI}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Proof in the text & Lean\\
+\midrule
+Theorem~\ref{thm:main} & complete & yes, constant not explicit\\
+Theorem~\ref{thm:seven}, lower bound & complete & yes\\
+Theorem~\ref{thm:seven}, upper bound & Lemmas~\ref{lem:three}, \ref{lem:local}, \ref{lem:chain} & yes\\
+Lemma~\ref{lem:diagonal} & sketch & yes\\
+Theorem~\ref{thm:local} & outline & yes\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\caption{Where each statement is proved.}
+\label{tab:trust}
+\end{table}
+
+\section*{Use of AI}
+
+This work was done with extensive use of AI systems. Agents based on OpenAI Codex and Anthropic's Claude contributed to finding the proof, formalizing it in Lean, searching the literature and writing this text. The author directed the project and takes responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{AFTD} AFTD: Auto-Formalizing Theoretical Domains, Lean library, public repository, commit \texttt{89023ec}, 25 December 2026. \url{https://github.com/rainwangphy/aftd-platform}
+
+\bibitem{AW} M.~Axenovich and S.~Walzer, Boolean lattices: Ramsey properties and embeddings, \emph{Order} \textbf{34} (2017), 287--298. \href{https://doi.org/10.1007/s11083-016-9399-7}{doi:10.1007/s11083-016-9399-7}
+
+\bibitem{AWdiag} M.~Axenovich and C.~Winter, Diagonal poset Ramsey numbers, \emph{Discrete Math.} \textbf{349} (2026), no.~2, 114858. \href{https://doi.org/10.1016/j.disc.2025.114858}{doi:10.1016/j.disc.2025.114858}
+
+\bibitem{BCDHLN} T.~Bohman, W.~Cong, Q.~Dubroff, T.~Huang, Z.~Li and B.~Ngo, The $k$-color poset Ramsey number of the diamond is $2k$, preprint (2026). \href{https://arxiv.org/abs/2610.20545}{arXiv:2610.20545}
+
+\bibitem{CS} C.~Cox and D.~Stolee, Ramsey numbers for partially-ordered sets, \emph{Order} \textbf{35} (2018), 557--579. \href{https://doi.org/10.1007/s11083-017-9449-9}{doi:10.1007/s11083-017-9449-9}
+
+\bibitem{KMOW} G.~O.~H.~Katona, Y.~Mao, K.~Ozeki and Z.~Wang, Ramsey numbers for partially-ordered sets, preprint (2025). \href{https://arxiv.org/abs/2512.14638}{arXiv:2512.14638}
+
+\bibitem{Leyu} leyu2008, Multicolor induced poset Ramsey numbers for the five-diamond, public repository, commit \texttt{fb7d7d9}, 22 December 2026. \url{https://github.com/leyu2008/five-diamond-ramsey}
+
+\bibitem{Octopus} Octopus, math-killer, public repository, results on the five-diamond (commit \texttt{dce8e2a}) and on two-color diagonal numbers of diamonds (commit \texttt{6f8e19b}), 2026. \url{https://github.com/octopus-sios/math-killer}
+
+\bibitem{TWLZ} A.~Tan, M.~Wei, H.-J.~Lai and X.~Zhang, Multicolor Ramsey numbers for posets, \emph{Discrete Appl. Math.} \textbf{400} (2027), 281--293. \href{https://doi.org/10.1016/j.dam.2026.12.036}{doi:10.1016/j.dam.2026.12.036}
+
+\bibitem{TYM} A.~Tan, G.~Yang and Y.~Mao, Multicolor Boolean Ramsey numbers, \emph{Acta Math. Appl. Sin. Engl. Ser.} (2026). \href{https://doi.org/10.1007/s10255-026-0096-z}{doi:10.1007/s10255-026-0096-z}
+
+\end{thebibliography}
+
+\end{document}
