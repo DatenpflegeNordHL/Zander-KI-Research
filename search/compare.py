@@ -1,3 +1,5 @@
+# Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+# SPDX-License-Identifier: Apache-2.0
 """Compare newly generated Lean files with the published ones.
 
 Usage: compare.py NAME DIRECTORY_WITH_NEW_FILES DIRECTORY_WITH_PUBLISHED_FILES

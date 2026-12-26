@@ -1,3 +1,5 @@
+// Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+// SPDX-License-Identifier: Apache-2.0
 // Widerlegung mit Zitaten: S={0..8} ohne C, x=9,y=10, xy=C. Aufruf siehe dritt_erzeugen.sh
 #include <bits/stdc++.h>
 #include <sys/resource.h>

@@ -63,4 +63,7 @@ Agents based on OpenAI Codex and Anthropic's Claude contributed extensively to f
 
 ## License
 
-The article in `article/` is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code and all programs in `search/` and `examples/` are released under the [Apache License 2.0](lean/LICENSE).
+Copyright 2026 Dustin Zander.
+
+- The article in `article/` is available under [CC BY 4.0](article/LICENSE).
+- Everything else, that is the Lean code and all programs in `search/` and `examples/`, is released under the [Apache License 2.0](LICENSE).

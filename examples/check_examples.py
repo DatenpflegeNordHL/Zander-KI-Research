@@ -1,3 +1,5 @@
+# Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+# SPDX-License-Identifier: Apache-2.0
 """Checks the examples of the article directly from the definitions.  Python 3.10+, no packages.
 
 Usage: python3 check_examples.py

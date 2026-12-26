@@ -1,3 +1,5 @@
+// Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+// SPDX-License-Identifier: Apache-2.0
 // Baeume zu festem C-Graphen: "a_T<=5 ist unmoeglich", wenn die Sechser in p mindestens 6 A-Paare haben.
 // Eingabe je Zeile: Nummer maskeG(hex) maskeP(3 hex: 0..31,32..63,64..83) T.   Aufruf: mehr9_graph ORDNER < schritte
 #include <bits/stdc++.h>

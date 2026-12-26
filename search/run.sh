@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+# SPDX-License-Identifier: Apache-2.0
 # Runs the searches again and compares the result with the Lean files in ../lean/SevenColors.
 # Usage: bash run.sh [nine] [ten] [eleven]      (default: all three, side by side)
 # Needs bash, g++ with C++20, Python 3, and for "nine" the Python packages numpy and highspy.

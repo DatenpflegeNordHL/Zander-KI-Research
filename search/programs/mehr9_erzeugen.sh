@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+# SPDX-License-Identifier: Apache-2.0
 # Erzeugt alle Datenmodule Mehr9*.lean in diesem Ordner neu, feste Reihenfolge, unter einer Minute.
 # Aufruf: [PY=Python mit highspy] bash mehr9_erzeugen.sh
 # Von Hand geschrieben sind Mehr9Regel, Mehr9Stufe, Mehr9Graph und Mehr9.

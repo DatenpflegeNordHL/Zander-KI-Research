@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+# SPDX-License-Identifier: Apache-2.0
 """Uebersetzt die Ausgabe von dritt_erzeugen.cpp in DrittCodes.lean, DrittBaum<X>.lean und DrittBaum.lean.
 Aufruf: dritt_erzeugen.py baum.txt Zielordner"""
 import os, sys

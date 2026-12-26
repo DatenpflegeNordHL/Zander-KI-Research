@@ -1,3 +1,5 @@
+# Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+# SPDX-License-Identifier: Apache-2.0
 """Erzeugt ZehnKopf.lean, ZehnBaumA bis C und ZehnBaum.lean, die Suchbaeume zu Zehn.lean.
 
 Aufruf:  python3 zehn_erzeugen.py [Zielordner]     (etwa zwei Minuten, braucht c++ mit C++17)

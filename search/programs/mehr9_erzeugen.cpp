@@ -1,3 +1,5 @@
+// Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+// SPDX-License-Identifier: Apache-2.0
 // Baeume der Stufe S fuer Mehr9*.lean.  Aufruf: mehr9_erzeugen LO HI K8 ORDNER   (LO=-1: Wurzelbaum)
 // Punkte 0..8, Kante {i<j} hat Nummer j(j-1)/2+i.  Ausgabe je Muster: "maskeA maskeB hexbaum blaetter zitate"
 #include <bits/stdc++.h>

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+# SPDX-License-Identifier: Apache-2.0
 """Erzeugt die Datenmodule Mehr9*.lean aus den Ausgaben von mehr9_erzeugen.cpp (Ordner MEHR9_DAT).
 Reihenfolge: mehr9_erzeugen (Baeume), mehr9_graph.py (Zertifikate je C-Graph), dieses Skript."""
 import os,sys,json

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 Dustin Zander. Licensed under the Apache License 2.0, see the file LICENSE.
+# SPDX-License-Identifier: Apache-2.0
 """Daten je C-Graph fuer Mehr9Ende.lean: Uebergaenge der Graphen, Kennungsbaeume, Bahnen, Gewichte.
 Aufruf mit der Umgebung, die highspy hat; legt graph.json und schritte.txt in MEHR9_DAT an."""
 import os,json,itertools
