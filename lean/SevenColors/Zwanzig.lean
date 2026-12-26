@@ -6,7 +6,7 @@ import SevenColors.Mehrheit
 import Mathlib.Data.Finset.Max
 
 /-! The count on twenty points and the two general steps that end with it: a nonblue dual singleton
-(`Auf.einer_oben`) and the step from two anchors to three (`Anker.zwei`). -/
+(`Auf.einer_oben`) and the step from three anchors to two (`Anker.zwei`). -/
 
 open Finset
 namespace Kern
@@ -395,7 +395,7 @@ private theorem ramsey_oben {n k q m : ℕ} {c : Finset (Fin n) → Fin k} {P L 
   exact h.frei _ _ (ne lo) (ne hi) (col eq) (six.heben out fun z hz =>
     ⟨ne z, (hebung_ssub out).mpr hz.1, (hebung_ssub out).mpr hz.2⟩)
 
-/-- **From two anchors to three**, with `k = q+2 ≥ 6`: A(k,3) in dimension `4k-3`,
+/-- **From three anchors to two**, with `k = q+2 ≥ 6`: A(k,3) in dimension `4k-3`,
 A(k-1,2) in dimension `4k-5` and the Ramsey bound `4(k-2)` for `k-2` colours give A(k,2) in
 dimension `4k-1`. -/
 theorem Anker.zwei {q : ℕ} (gross : 4 ≤ q) (h3 : Anker (q+2) 3 (4*q+5))

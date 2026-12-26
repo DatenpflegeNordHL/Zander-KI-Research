@@ -1,8 +1,8 @@
 name = "diamond-ramsey"
-version = "0.1.0"
+version = "1.1.0"
 license = "Apache-2.0"
 licenseFiles = ["LICENSE"]
-defaultTargets = ["FixedGap", "ExactValues", "Check"]
+defaultTargets = ["FixedGap", "ExactValues", "LargeValues", "Check"]
 allowNonModules = true
 
 [[require]]
@@ -18,6 +18,12 @@ name = "SevenColors"
 
 [[lean_lib]]
 name = "ExactValues"
+
+[[lean_lib]]
+name = "LargeK"
+
+[[lean_lib]]
+name = "LargeValues"
 
 [[lean_lib]]
 name = "Check"

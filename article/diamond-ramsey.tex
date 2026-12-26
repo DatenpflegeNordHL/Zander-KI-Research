@@ -34,11 +34,11 @@
 \begin{document}
 
 \begin{abstract}
-Let $D_j$ be the poset with a minimum, a maximum and $j$ pairwise incomparable elements between them. Let $R_k(D_j)$ be the least $n$ such that every coloring of the Boolean lattice $\B_n$ with $k$ colors contains a monochromatic induced copy of $D_j$. We prove that there is a constant $C$ such that
+Let $D_j$ be the poset with a minimum, a maximum and $j$ pairwise incomparable elements between them. Let $R_k(D_j)$ be the least $n$ such that every coloring of the Boolean lattice $\B_n$ with $k$ colors contains a monochromatic induced copy of $D_j$. We prove that there is a number $K$ such that
 \[
-  4k\le R_k(D_5)\le R_k(D_6)\le 4k+C\qquad\text{for every } k\ge 1 ,
+  R_k(D_5)=R_k(D_6)=4k\qquad\text{for every } k\ge K .
 \]
-so $R_k(D_5)/k$ and $R_k(D_6)/k$ both tend to $4$. We also prove that $R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le7$. The first proof restricts the coloring to an interval on which it is extremal for a suitable cost function, and shows that the dimension of an extremal coloring is bounded by a number that does not depend on the number of colors. The second proof is computer-assisted. Both theorems have been formally verified in Lean~4.
+We also prove $R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le7$, and $4k\le R_k(D_5)\le R_k(D_6)\le 4k+C$ with one constant $C$ for all $k\ge1$. The bound with the constant $C$ is a step in the proof of the first result. Its proof restricts the coloring to an interval on which it is extremal for a suitable cost function, and shows that the dimension of an extremal coloring is bounded independently of the number of colors. For the exact value for large $k$ we move upwards in the lattice and charge every step to colors that disappear or occur again. The number $K$ is enormous, and we do not compute it. The proof for at most seven colors is computer-assisted. All three theorems have been formally verified in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -47,7 +47,7 @@ so $R_k(D_5)/k$ and $R_k(D_6)/k$ both tend to $4$. We also prove that $R_k(D_5)=
 
 The Boolean lattice $\B_n$ is the family of all subsets of $[n]=\{1,\dots,n\}$, ordered by inclusion. An \emph{induced copy} of a poset $P$ in $\B_n$ is the image of a map $f\colon P\to\B_n$ with $f(x)\subseteq f(y)$ if and only if $x\le y$. For $k\ge1$ let $R_k(P)$ be the least $n$ such that every coloring of the sets in $\B_n$ with at most $k$ colors contains a monochromatic induced copy of $P$. Axenovich and Walzer~\cite{AW} introduced these numbers and proved that $R_k(P)=\Theta(k)$ for every fixed $P$ that is not an antichain.
 
-For $j\ge1$ the \emph{$j$-diamond} $D_j$ consists of a minimum, a maximum and $j$ pairwise incomparable elements between them. Bohman, Cong, Dubroff, Huang, Li and Ngo~\cite{BCDHLN} proved that $R_k(D_j)\le jk$ for all $k$ and all $j\ge2$, with equality for $j=2,3,4$, and pointed out $D_5$ as the smallest open case. A lower bound of $4k$ for $D_5$ and $D_6$ comes from coloring blocks of four consecutive levels. For $D_5$ it is stated in~\cite{BCDHLN}, and for both it is a case of the bound $R_k(D_r)\ge k\cdot\mathrm{sp}(r)$ of Tan, Wei, Lai and Zhang~\cite{TWLZ}, where $\mathrm{sp}(r)$ is the least $m$ with $\binom{m}{\lfloor m/2\rfloor}\ge r$, since $\mathrm{sp}(5)=\mathrm{sp}(6)=4$. Figure~\ref{fig:posets} shows the two posets. Our main result determines both numbers up to an additive constant.
+For $j\ge1$ the \emph{$j$-diamond} $D_j$ consists of a minimum, a maximum and $j$ pairwise incomparable elements between them. Bohman, Cong, Dubroff, Huang, Li and Ngo~\cite{BCDHLN} proved that $R_k(D_j)\le jk$ for all $k$ and all $j\ge2$, with equality for $j=2,3,4$, and pointed out $D_5$ as the smallest open case. A lower bound of $4k$ for $D_5$ and $D_6$ comes from coloring blocks of four consecutive levels. For $D_5$ it is stated in~\cite{BCDHLN}, and for both it is a case of the bound $R_k(D_r)\ge k\cdot\mathrm{sp}(r)$ of Tan, Wei, Lai and Zhang~\cite{TWLZ}, where $\mathrm{sp}(r)$ is the least $m$ with $\binom{m}{\lfloor m/2\rfloor}\ge r$, since $\mathrm{sp}(5)=\mathrm{sp}(6)=4$. Figure~\ref{fig:posets} shows the two posets. Our main result determines both numbers for all sufficiently large $k$.
 
 \begin{figure}[ht]
 \centering
@@ -72,6 +72,12 @@ For $j\ge1$ the \emph{$j$-diamond} $D_j$ consists of a minimum, a maximum and $j
 \label{fig:posets}
 \end{figure}
 
+\begin{theorem}\label{thm:large}
+There is a number $K$ such that $R_k(D_5)=R_k(D_6)=4k$ for every $k\ge K$.
+\end{theorem}
+
+The proof uses the following weaker bound, which holds for every $k$ and has a simpler proof.
+
 \begin{theorem}\label{thm:main}
 There is a constant $C$ such that for every $k\ge1$
 \[
@@ -79,19 +85,15 @@ There is a constant $C$ such that for every $k\ge1$
 \]
 \end{theorem}
 
-\begin{corollary}
-$\displaystyle\lim_{k\to\infty}\frac{R_k(D_5)}{k}=\lim_{k\to\infty}\frac{R_k(D_6)}{k}=4$.
-\end{corollary}
-
-For small $k$ we obtain the exact values.
+In particular, $R_k(D_5)/k$ and $R_k(D_6)/k$ tend to $4$ as $k\to\infty$. For small $k$ we obtain the exact values.
 
 \begin{theorem}\label{thm:seven}
 $R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le7$.
 \end{theorem}
 
-For $D_5$ these values were announced earlier in the public project~\cite{Leyu}. For $D_6$ we know of no earlier claim.
+For $D_5$ the values in Theorem~\ref{thm:seven} were announced earlier in the public project~\cite{Leyu}. For $D_6$ we know of no earlier claim.
 
-Table~\ref{tab:known} lists the bounds that we are aware of. All upper bounds by other authors that hold for all $k$ have a leading coefficient larger than $4$. For values of $k$ of practical size with $k\ge8$ they are nevertheless better than ours, because our constant $C$ is enormous and we make no attempt to optimize it. We have not checked the results of the public projects. The project~\cite{Leyu} also announces, without a public proof, that the corresponding number for the fork obtained from $D_j$ by deleting the minimum is $k+O_j(1)$. The project AFTD~\cite{AFTD} lists $R_k(D_5)=4k$ as an open problem. For two colors see~\cite{AWdiag,Octopus}, and for further multicolor results see~\cite{CS,KMOW,TYM,TWLZ}.
+Table~\ref{tab:known} lists the bounds that we are aware of. All upper bounds by other authors that hold for all $k$ have a leading coefficient larger than $4$. For values of $k$ of practical size with $k\ge8$ they are nevertheless better than ours, because our numbers $K$ and $C$ are enormous and we make no attempt to optimize them. We have not checked the results of the public projects. The project~\cite{Leyu} also announces, without a public proof, that the corresponding number for the fork obtained from $D_j$ by deleting the minimum is $k+O_j(1)$. The project AFTD~\cite{AFTD} lists $R_k(D_5)=4k$ as an open problem. For two colors see~\cite{AWdiag,Octopus}, and for further multicolor results see~\cite{CS,KMOW,TYM,TWLZ}.
 
 \begin{table}[ht]
 \centering\small
@@ -106,6 +108,7 @@ $R_k(D_5)\le\min\{\lfloor4.3k\rfloor,\lceil4.196735k\rceil\}$ & all $k$ & \cite{
 $R_k(D_5)=4k$ & $k\le7$ & \cite{Leyu} & public repository\\
 $R_8(D_5)\le33$ & $k=8$ & \cite{Leyu} & public repository\\
 \midrule
+$R_k(D_5)=R_k(D_6)=4k$ & $k\ge K$ & Theorem~\ref{thm:large} & proof in the text, Lean\\
 $R_k(D_5)\le R_k(D_6)\le4k+C$ & all $k$ & Theorem~\ref{thm:main} & proof in the text, Lean\\
 $R_k(D_5)=R_k(D_6)=4k$ & $k\le7$ & Theorem~\ref{thm:seven} & computer-assisted, Lean\\
 \bottomrule
@@ -116,14 +119,14 @@ $R_k(D_5)=R_k(D_6)=4k$ & $k\le7$ & Theorem~\ref{thm:seven} & computer-assisted, 
 \label{tab:known}
 \end{table}
 
-The following question remains open.
+Theorems~\ref{thm:large} and~\ref{thm:seven} leave a finite but enormous range of values of $k$.
 
 \begin{question}
-Is $R_k(D_5)=R_k(D_6)=4k$ for every $k\ge1$?
+Is $R_k(D_5)=R_k(D_6)=4k$ also for $8\le k<K$?
 \end{question}
 
 \subsection*{Outline}
-For both theorems it suffices to bound $R_k(D_6)$ from above. For Theorem~\ref{thm:main}, given a coloring without a monochromatic induced $D_6$, we charge one unit for each color that occurs and a second unit for each color that contains a \emph{fork}, that is, six pairwise incomparable sets below a common set. The color of the empty set contains no fork, so the total cost is at most $2k-1$. We repeatedly pass to an interval $\{X: X\supseteq A\}$ whenever this lowers the cost by at least $|A|/2$. When this is no longer possible, every nonempty $A$ satisfies the strict inequality~\eqref{eq:extremal} below. We call such colorings extremal. The theorem follows once the dimension of an extremal coloring is bounded independently of the number of colors (Proposition~\ref{prop:bounded}).
+For all three theorems it suffices to bound $R_k(D_6)$ from above. We begin with Theorem~\ref{thm:main}. Given a coloring without a monochromatic induced $D_6$, we charge one unit for each color that occurs and a second unit for each color that contains a \emph{fork}, that is, six pairwise incomparable sets below a common set. The color of the empty set contains no fork, so the total cost is at most $2k-1$. We repeatedly pass to an interval $\{X: X\supseteq A\}$ whenever this lowers the cost by at least $|A|/2$. When this is no longer possible, every nonempty $A$ satisfies the strict inequality~\eqref{eq:extremal} below. We call such colorings extremal. The theorem follows once the dimension of an extremal coloring is bounded independently of the number of colors (Proposition~\ref{prop:bounded}).
 
 In Section~\ref{sec:average} we show that in an extremal coloring a random $t$-set has on average at most $6t$ colors among its $i$-subsets for every $i$ with $2\le i\le t$, although there are $\binom ti$ of them. Hence most small sets keep their color under many replacements of a single point (Section~\ref{sec:replace}). Ramsey's theorem for $8$-sets then yields eight points on which the color of an $i$-subset depends only on $i$, for $2\le i\le7$ (Section~\ref{sec:homogeneous}). This contradicts~\eqref{eq:extremal} on sets of size at most eight (Section~\ref{sec:eight}). Figure~\ref{fig:roadmap} shows how the steps depend on each other.
 
@@ -144,6 +147,8 @@ In Section~\ref{sec:average} we show that in an extremal coloring a random $t$-s
 \caption{Structure of the proof of Theorem~\ref{thm:main}.}
 \label{fig:roadmap}
 \end{figure}
+
+For Theorem~\ref{thm:large} suppose that $\B_n$ with $n\ge4k$ has a $D_6$-free coloring with $k$ colors. In Section~\ref{sec:large} we move from the empty set upwards to larger and larger sets $X$. Roughly speaking, a color is \emph{old} if we have already seen it on a proper subset of $X$, and \emph{new} otherwise. A new color is worth four points and an old one fewer, and we choose each step such that the colors that disappear above $X$ or turn from new to old pay for the points that we add. The key idea is to use two different values for the old colors. As long as an old color is worth $5/2$, the bound~\eqref{eq:descent} from the proof of Theorem~\ref{thm:main} shows that there is only a bounded number of old colors. This allows us to choose the steps until only a bounded number of points is left. Only then do we lower the value of the old colors to $2$, which makes it possible to use up the remaining points. In the end we would have paid for more sets on a chain than we could afford, a contradiction.
 
 The proof of Theorem~\ref{thm:seven} in Section~\ref{sec:seven} is independent of this. It uses induction on the number of colors for a stronger statement in which some colors contain no fork.
 
@@ -212,24 +217,30 @@ Let $k=2$ and color $X\in\B_7$ with $0$ if $|X|\le3$ and with $1$ if $|X|\ge4$, 
 \label{fig:block}
 \end{figure}
 
-In the same way, coloring $\B_{4k-1}$ in blocks of four levels gives cost $2k-1$ and dimension $2(2k-1)+1$. Every $4$-set has loss $2$ when $k\ge2$, so each step of the descent removes one block. Inequality~\eqref{eq:descent} below says that no $D_6$-free coloring exceeds this balance by more than a constant.
+In the same way, coloring $\B_{4k-1}$ in blocks of four levels gives cost $2k-1$ and dimension $2(2k-1)+1$. Every $4$-set has loss $2$ when $k\ge2$, so each step of the descent removes one block. Corollary~\ref{cor:balance} below says that no $D_6$-free coloring exceeds this balance by more than a constant.
 
 \begin{proposition}\label{prop:bounded}
 There is a constant $B$ such that every extremal coloring, with any number of colors, has dimension less than $B$.
 \end{proposition}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main} from Proposition~\ref{prop:bounded}]
-For the lower bound, color a set $X\in\B_{4k-1}$ with $\lfloor|X|/4\rfloor$. If $X\subsetneq Y$ have the same color, then $|Y\setminus X|\le3$. The interval between $X$ and $Y$ is then isomorphic to $\B_m$ with $m\le3$ and contains at most three pairwise incomparable sets. So there is no monochromatic induced $D_5$. Restricting the coloring gives the same for every smaller dimension, and hence $R_k(D_5)\ge4k$. Clearly $R_k(D_5)\le R_k(D_6)$, since $D_6$ contains an induced copy of $D_5$.
-
-For the upper bound we show by induction on $n$ that every $D_6$-free coloring $c$ of $\B_n$ satisfies
+\begin{corollary}\label{cor:balance}
+Let $B$ be the constant from Proposition~\ref{prop:bounded}. Every $D_6$-free coloring $c$ of $\B_n$, with any number of colors, satisfies
 \begin{equation}\label{eq:descent}
   n\le2\cost(c)+B .
 \end{equation}
-If $c$ is extremal, this holds by Proposition~\ref{prop:bounded}. Otherwise there is a nonempty $A$ with $|A|\le2\loss(A)$. The coloring $c_A$ is $D_6$-free, so the induction hypothesis and Lemma~\ref{lem:cost}(b) give
+\end{corollary}
+
+\begin{proof}
+We use induction on $n$. If $c$ is extremal, the inequality holds by Proposition~\ref{prop:bounded}. Otherwise there is a nonempty $A$ with $|A|\le2\loss(A)$. The coloring $c_A$ is $D_6$-free, so the induction hypothesis and Lemma~\ref{lem:cost}(b) give
 \[
-  n-|A|\le2\cost(c_A)+B\le2\cost(c)-2\loss(A)+B\le2\cost(c)-|A|+B .
+  n-|A|\le2\cost(c_A)+B\le2\cost(c)-2\loss(A)+B\le2\cost(c)-|A|+B . \qedhere
 \]
-This proves~\eqref{eq:descent}. If $c$ uses at most $k$ colors, Lemma~\ref{lem:cost}(a) yields $n\le4k-2+B$. Hence $R_k(D_6)\le4k+B-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Proposition~\ref{prop:bounded}]
+For the lower bound, color a set $X\in\B_{4k-1}$ with $\lfloor|X|/4\rfloor$. If $X\subsetneq Y$ have the same color, then $|Y\setminus X|\le3$. The interval between $X$ and $Y$ is then isomorphic to $\B_m$ with $m\le3$ and contains at most three pairwise incomparable sets. So there is no monochromatic induced $D_5$. Restricting the coloring gives the same for every smaller dimension, and hence $R_k(D_5)\ge4k$. Clearly $R_k(D_5)\le R_k(D_6)$, since $D_6$ contains an induced copy of $D_5$.
+
+For the upper bound let $c$ be a $D_6$-free coloring of $\B_n$ with at most $k$ colors. Lemma~\ref{lem:cost}(a) and~\eqref{eq:descent} yield $n\le4k-2+B$. Hence $R_k(D_6)\le4k+B-1$.
 \end{proof}
 
 Sections~\ref{sec:average} to~\ref{sec:eight} prove Proposition~\ref{prop:bounded}. We note a direct consequence of Lemma~\ref{lem:cost}(c) and~\eqref{eq:extremal}.
@@ -359,6 +370,219 @@ Let $M$ be as in Lemma~\ref{lem:homogeneous}. We may assume $M\ge7$, since every
 \end{itemize}
 Thus $\beta_2,\beta_4,\beta_6,\beta_7$ are four different colors. They occur on $28$, $70$, $28$ and $8$ subsets of $A_8$ of size $2$, $4$, $6$ and $7$, respectively. Corollary~\ref{cor:six} gives $8<|A_8|=8$, a contradiction.
 \end{proof}
+
+\section{All sufficiently large numbers of colors}\label{sec:large}
+
+In this section we prove Theorem~\ref{thm:large}. Throughout, $c$ is a $D_6$-free coloring of $\B_n$ with colors from a set $\Gamma$ of $k$ colors, and $B$ is the constant from Corollary~\ref{cor:balance}. We may assume that $B$ is a nonnegative integer.
+
+\subsection{States and prices}
+
+A \emph{state} is a triple $(X,N,O)$ in which $X\subseteq[n]$, and $N$ and $O$ are disjoint subsets of $\Gamma$ such that
+\begin{itemize}
+\item every color that occurs on a superset of $X$ belongs to $N\cup O$, and
+\item every color in $O$ occurs on a proper subset of $X$.
+\end{itemize}
+We call the colors in $N$ \emph{new} and those in $O$ \emph{old}. A color in $N$ may also occur on proper subsets of $X$, and a color in $N\cup O$ need not occur on any superset of $X$. Let $\delta=1$ if $c(X)\in O$ and $\delta=0$ otherwise. For $\lambda\in\{2,\frac52\}$ the \emph{price} of the state is
+\[
+  P_\lambda(X,N,O)=4|N|+\lambda|O|+2\delta .
+\]
+A \emph{paid step} at price $\lambda$ leads from a state $(X,N,O)$ to a state $(X',N',O')$ with $X\subsetneq X'$ and
+\[
+  P_\lambda(X,N,O)-P_\lambda(X',N',O')\ge|X'|-|X| .
+\]
+We start with the state $(\emptyset,\Gamma,\emptyset)$, whose price is $4k$. If $n\ge4k$, then every state that we reach from it by paid steps at the same price $\lambda$ satisfies
+\begin{equation}\label{eq:account}
+  P_\lambda(X,N,O)\le n-|X| .
+\end{equation}
+More generally, a paid step at price $\lambda$ preserves~\eqref{eq:account}.
+
+\begin{lemma}\label{lem:fewold}
+If a state satisfies~\eqref{eq:account} with $\lambda=\frac52$, then $|O|\le2B$.
+\end{lemma}
+
+\begin{proof}
+Consider the coloring $c_X$ of $\B_{n-|X|}$. All its colors lie in $N\cup O$. No color $b\in O$ is forked in $c_X$. Otherwise the fork together with a proper subset of $X$ of color $b$ would be a monochromatic induced $D_6$. Hence $\cost(c_X)\le2|N|+|O|$. Corollary~\ref{cor:balance} and~\eqref{eq:account} give
+\[
+  4|N|+\tfrac52|O|\le n-|X|\le2\cost(c_X)+B\le4|N|+2|O|+B ,
+\]
+so $|O|\le2B$.
+\end{proof}
+
+Apart from the lower bound in Theorem~\ref{thm:main}, this is the only place where Section~\ref{sec:large} uses the earlier sections.
+
+\subsection{Rows}
+
+Let $X$ and $W$ be disjoint subsets of $[n]$ and $m=|W|$. We say that $W$ is a \emph{row} over $X$ if for every $i$ with $0\le i\le m$ all sets $X\cup I$ with $I\subseteq W$ and $|I|=i$ have the same color $u_i$. The sequence $u_0,\dots,u_m$ is the \emph{word} of the row. If $u_i=b$, we say that $b$ has a hit at position $i$.
+
+\begin{lemma}\label{lem:spacing}
+Let $W$ be a row over $X$ with word $u_0,\dots,u_m$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $a<i<b$ and $u_a=u_i=u_b$, then $\binom{b-a}{i-a}\le5$.
+\item If $i<b$ and $u_i=u_b$, and this color also occurs on a proper subset of $X$, then $\binom bi\le5$.
+\item Every color has at most four hits. If it has exactly four, they are at positions $a,a+1,b-1,b$ with $3\le b-a\le5$.
+\item A color that occurs on a proper subset of $X$ has at most two hits at positions $\ge2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Choose $I_a\subset I_b\subseteq W$ with $|I_a|=a$ and $|I_b|=b$. The sets $X\cup I$ with $I_a\subset I\subset I_b$ and $|I|=i$ have the same color as $X\cup I_a$ and $X\cup I_b$ and lie properly between them. There are $\binom{b-a}{i-a}$ of them, and they are pairwise incomparable. Since $c$ is $D_6$-free, there are at most five.
+
+(b) Let $Z\subsetneq X$ have this color and choose $I_b$ as before. The $\binom bi$ sets $X\cup I$ with $I\subset I_b$ and $|I|=i$ lie properly between $Z$ and $X\cup I_b$.
+
+(c) Let $a$ and $b$ be the first and the last hit and $d=b-a$. For $d\ge6$ all $\binom de$ with $1\le e\le d-1$ are at least $6$, so by (a) there are at most two hits. For $d\in\{4,5\}$ we have $\binom de\ge6$ for $2\le e\le d-2$, so only the four positions $a,a+1,b-1,b$ are possible. For $d\le3$ there are at most $d+1\le4$ positions.
+
+(d) Let $b$ be the last hit. By (b), another hit $i\ge2$ satisfies $\binom bi\le5$. For $b\ge6$ there is no such $i<b$, for $b\in\{4,5\}$ only $i=b-1$ remains, and for $b\le3$ only the positions $2$ and $3$ are available.
+\end{proof}
+
+\subsection{A step at price \texorpdfstring{$5/2$}{5/2}}
+
+\begin{lemma}\label{lem:stepone}
+Let $(X,N,O)$ be a state and let $W$ be a row over $X$ with $|W|=2048$. Then there is a paid step at price $\frac52$ to a state $(X',N',O')$ with $X'\subseteq X\cup W$.
+\end{lemma}
+
+\begin{proof}
+Let $m=2048$ and let $u_0,\dots,u_m$ be the word of the row. We take $X'=X\cup T$ with a set $T\subseteq W$ of size $t$, where $7\le t\le m$ will be chosen later. We call $t$ the \emph{cut}. The positions $0,\dots,t-1$ are \emph{before} the cut.
+
+\emph{The new state.} We \emph{remove} an old color if it has a hit $i<t$ with $\binom ti\ge6$, and we remove a new color if it has hits $i<r<t$ with $\binom{t-i}{r-i}\ge6$. A removed color does not occur on any set $Y\supseteq X'$. Indeed, for an old color the sets $X\cup I$ with $I\subset T$ and $|I|=i$ would lie properly between a proper subset of $X$ and $Y$, all of the same color. For a new color fix $I_0\subset T$ with $|I_0|=i$. Then the sets $X\cup I$ with $I_0\subset I\subset T$ and $|I|=r$ would lie properly between $X\cup I_0$ and $Y$. In both cases there are at least six of them, a contradiction. Let $O'$ consist of the old colors that are not removed and of the new colors that have a hit before the cut and are not removed. Let $N'$ consist of the new colors without a hit before the cut. Every color in $O'\setminus O$ occurs on a set $X\cup I$ with $I\subsetneq T$, which is a proper subset of $X'$. So $(X',N',O')$ is a state.
+
+\emph{Balances.} A removed old color lowers the price by $\frac52$, a removed new color by $4$, and a new color that becomes old by $\frac32$. The \emph{balance} of a color is this contribution, or $0$ for a color that does not change, minus the number of its hits before the cut. There are $t$ positions before the cut, each of which is a hit of a color in $N\cup O$. Hence the step is paid if and only if
+\begin{equation}\label{eq:balance}
+  \sum_{b\in N\cup O}\operatorname{balance}(b)+2\delta-2\delta'\ge0 ,
+\end{equation}
+where $\delta'=1$ if $u_t\in O'$ and $\delta'=0$ otherwise. We may restrict the sum to colors with a hit before the cut.
+
+\emph{Old colors and the first two positions.} Since $t\ge7$, we have $\binom ti\ge6$ for $1\le i\le t-1$. So an old color with a hit before the cut is removed unless its only such hit is at position $0$, in which case its balance is $-1$. By Lemma~\ref{lem:spacing}(d) a removed old color has at most two hits at positions $\ge2$. Hence every old color has balance at least $\frac12$, except that each hit at position $0$ or $1$ may reduce this by one, and an old color whose only hit before the cut is at $0$ has balance $-1$. We claim that the colors $u_0$ and $u_1$ together with $2\delta$ contribute at least $0$ to~\eqref{eq:balance}, provided that new colors whose first hit is at $0$ or $1$ have balance at least $0$, which is shown below. If $u_0$ is old, then $2\delta=2$ makes up for the hits at $0$ and $1$. If $u_0$ and $u_1$ are both new, the claim is clear. Let $u_0$ be new and $u_1$ be old. Then $u_1$ has balance at least $\frac52-3=-\frac12$. The color $u_0$ has no hit at position $1$, so by Lemma~\ref{lem:spacing}(c) it has at most three hits. If it has only one hit before the cut, it becomes old and has balance $\frac32-1=\frac12$. Otherwise it has a second hit $r<t$ with $\binom tr\ge6$, so it is removed and has balance at least $4-3=1$. This proves the claim.
+
+\emph{Colors with an early first hit.} Consider a new color whose first hit is $i\le t-6$. If it has another hit $r<t$, then $\binom{t-i}{r-i}\ge6$, so it is removed, and its balance is at least $0$, and at least $1$ if it has at most three hits before the cut. If it has no other hit before the cut, its balance is $\frac12$. Since $t\ge7$, this applies to all new colors whose first hit is at $0$ or $1$. We call a color \emph{useful} for the cut $t$ if it is different from $u_0$ and $u_1$, its first hit is at most $t-6$, and it has at most three hits before the cut. We have shown that useful colors, new or old, have balance at least $\frac12$. Apart from $u_0$ and $u_1$, all remaining colors with a hit before the cut and negative balance are new and have their first hit among the last five positions $t-5,\dots,t-1$. Together they have at most five hits before the cut, so the sum of their balances is at least $-5$. Altogether the left-hand side of~\eqref{eq:balance} is at least
+\begin{equation}\label{eq:useful}
+  \tfrac12\,\#\{\text{useful colors}\}-5-2\delta' .
+\end{equation}
+
+\emph{Choice of the cut.} If there are at least $14$ useful colors for the cut $m$, we take $t=m$, and~\eqref{eq:useful} is at least $7-5-2=0$.
+
+Suppose that there are at most $13$. Among the positions $0,\dots,m-1$ we mark all hits of these colors, all hits of $u_0$ and $u_1$, and all hits of colors whose first hit is at least $m-5$. These are at most $39+8+5=52$ positions. The unmarked positions form at most $53$ runs of consecutive positions, and $2048-52>53\cdot29$. So there is a run $s,s+1,\dots,s+29$ of $30$ unmarked positions. A color with a hit in the run has its first hit before $m-5$, is different from $u_0$ and $u_1$ and is not useful for the cut $m$. Hence it has four hits, and all of them are before $m$. It is new, because an old color with four hits would have hits at $0$ and $1$ by Lemma~\ref{lem:spacing}(d). By Lemma~\ref{lem:spacing}(c) its hits form two disjoint \emph{pairs} of neighboring positions, whose first elements differ by $2$, $3$ or $4$. We call the two pairs partners.
+
+Every position of the run belongs to exactly one pair. So the pairs that meet the run follow each other without gaps, and their first elements all have the same parity. In particular the first elements of partners inside the run differ by $2$ or $4$. Since partners are this close, all pairs considered below lie in the run. Let $\pi$ be the pair that contains position $s+14$. If the partner of $\pi$ is next to $\pi$, the two pairs form a block of four consecutive positions. Otherwise there is exactly one pair $\pi'$ between $\pi$ and its partner. The partner of $\pi'$ is at distance $2$ or $4$ from $\pi'$, and the pairs next to $\pi'$ are already partners of each other. So the partner of $\pi'$ is the pair that precedes or the pair that follows these three pairs, and we get a block of eight consecutive positions. In both cases the block contains all hits of each of its colors.
+
+Let $t$ be the first position of the block. The block starts at most $8$ positions before $s+13$. Hence $t\ge s+5$, and $t\ge7$ because positions $0$ and $1$ are marked and thus $s\ge2$. The positions $t-5,\dots,t-1$ lie in the run. The color $u_t$ is new and has no hit before the cut, so $u_t\in N'$ and $\delta'=0$. Consider a color whose first hit $i$ is among $t-5,\dots,t-1$. It is new and has four hits at positions $i,i+1,b-1,b$ with $b-i\le5$, none of them in the block. If one of them were behind the block, then $i+1\le t-1$ and $b\ge t+4$, because the block has at least four positions, so $b-i\ge6$, which is impossible. So all four hits are before the cut. Hence $t-i\in\{4,5\}$. If $t-i=4$, the hits are $i,\dots,i+3$, and $\binom42=6$ shows that the color is removed. If $t-i=5$, one of the hits is $i+2$ or $i+3$, and $\binom52=\binom53=10$ shows the same. So these colors have balance $4-4=0$. All other colors together with $2\delta$ contribute at least $0$, as shown above. Hence the left-hand side of~\eqref{eq:balance} is at least $0$.
+\end{proof}
+
+\subsection{A step at price \texorpdfstring{$2$}{2} with a prescribed point}
+
+\begin{lemma}\label{lem:steptwo}
+Let $(X,N,O)$ be a state, let $W\subseteq[n]\setminus X$ with $|W|=120$ and let $h\in[n]\setminus(X\cup W)$. Suppose that $W$ is a row over $X$ and also over $X\cup\{h\}$. Then there is a paid step at price $2$ to a state $(X',N',O')$ with $X\cup\{h\}\subseteq X'\subseteq X\cup W\cup\{h\}$ and $|O'|\le|O|+121$.
+\end{lemma}
+
+\begin{proof}
+Let $m=120$, and let $u_0,\dots,u_m$ and $v_0,\dots,v_m$ be the words of $W$ over $X$ and over $X\cup\{h\}$. We call them the lower and the upper row. For $0\le j\le m$ consider the sequence
+\begin{equation}\label{eq:word}
+  u_0,u_1,\dots,u_j,\;v_j,v_{j+1},\dots,v_m .
+\end{equation}
+It consists of the colors along a chain from $X$ to $X\cup W\cup\{h\}$ in which $h$ is added after $j$ points of $W$. The \emph{index} of an entry $u_i$ or $v_i$ is $i$. So index $j$ occurs twice. Along~\eqref{eq:word} the index does not decrease, and $h$ stays once it is added.
+
+The proof of Lemma~\ref{lem:spacing}(a) and (b) also works for~\eqref{eq:word}: if a color has hits with indices $a<i<b$ in~\eqref{eq:word}, then $\binom{b-a}{i-a}\le5$, and if it also occurs on a proper subset of $X$ and has hits with indices $i<b$, then $\binom bi\le5$. For this we only vary the points of $W$ in the row of the hit with index $i$.
+
+\emph{Choice of $j$.} We choose $j\in\{6,\dots,14\}$ such that every color has at most four hits in~\eqref{eq:word}. If there is a $j$ in this range with $u_j\ne v_j$, we take such a $j$, and otherwise we take $j=10$. Suppose that a color $\beta$ has at least five hits. As in Lemma~\ref{lem:spacing}(c), its hits have at most four different indices, and if there are four, these are $a,a+1,b-1,b$ with $3\le b-a\le5$. Since only the index $j$ occurs twice, there are four different indices, $j$ is one of them, and $u_j=v_j=\beta$. So $j=10$, and $u_i=v_i$ for $6\le i\le14$. Since $a\ge j-5$ and $b\le j+5$, the indices $a+1$ and $b-1$ lie between $6$ and $14$. Hence $u_{b-1}=\beta$ and $v_{a+1}=\beta$. Moreover $u_a=\beta$ and $v_b=\beta$, because $a\le j\le b$. Choose $I_a\subset I_b\subseteq W$ with $|I_a|=a$ and $|I_b|=b$ and put $d=b-a$. The $d$ sets $X\cup I$ with $I_a\subset I\subset I_b$ and $|I|=b-1$ and the $d$ sets $X\cup\{h\}\cup I$ with $I_a\subset I\subset I_b$ and $|I|=a+1$ have color $\beta$ and lie properly between $X\cup I_a$ and $X\cup\{h\}\cup I_b$. They are pairwise incomparable. For two sets of different kinds this holds because only those of the second kind contain $h$, and they have fewer points in $W$, since $a+1<b-1$. So there are $2d\ge6$ sets, a contradiction.
+
+\emph{The new state.} For a cut $t$ with $j+6\le t\le m$ let $T\subseteq W$ with $|T|=t$ and $X'=X\cup\{h\}\cup T$. Before the cut there are the $t+1=|X'|-|X|$ entries $u_0,\dots,u_j,v_j,\dots,v_{t-1}$. We remove an old color if it has a hit before the cut with index $i\ge1$. We remove a new color if it has hits before the cut with indices $i<r$ and $\binom{t-i}{r-i}\ge6$. As in the proof of Lemma~\ref{lem:stepone}, removed colors do not occur on supersets of $X'$. For old colors note that $\binom ti\ge6$ for $1\le i\le t-1$, since $t\ge12$. We define $N'$ and $O'$ as before and get a state with $|O'|\le|O|+t+1\le|O|+121$.
+
+At price $2$ a removed old color contributes $2$, a removed new color $4$ and a new color that becomes old $2$. As before, the \emph{balance} of a color is its contribution minus the number of its hits before the cut, and the step is paid if and only if the sum of all balances and $2\delta-2\delta'$ is at least $0$, where $\delta'=1$ if $v_t\in O'$.
+
+\emph{Old colors and the color $u_0$.} We claim that an old color has at most two hits with index $\ge2$ in~\eqref{eq:word}. This follows from Lemma~\ref{lem:spacing}(d) if all its hits are in the lower row. Otherwise its last hit is some $v_b$ with $b\ge j\ge6$, and all indices from $1$ to $b-1$ are excluded, because $\binom bi\ge6$ for them. So all hits with index $\ge1$ have index $b$, and there are at most two of them. Therefore every old color without a hit of index $0$ or $1$ has balance at least $0$. If $u_0$ is old, then $2\delta=2$ makes up for the hits with index $0$ and $1$. If $u_0$ is new and $u_1$ is old, then $u_1$ has balance at least $-1$. The color $u_0$ has no hit with index $1$, and it has at most three hits: if its last index is at least $6$, then its hits have only this index and the index $0$, and if it is at most $5$, all hits are in the lower row and Lemma~\ref{lem:spacing}(c) applies. If $u_0$ has only one hit before the cut, its balance is $2-1=1$. Otherwise it is removed and its balance is at least $4-3=1$. If $u_0$ and $u_1$ are both new, then $u_0$ has balance $2-1=1$ if it has only one hit before the cut. Otherwise it has a hit with index $r\ge1$ and is removed, and its balance is at least $4-4=0$. This proves that the old colors, the color $u_0$ and $2\delta$ together contribute at least $0$.
+
+\emph{Other new colors.} A new color with at most two hits before the cut has balance at least $0$, and so does every removed new color. Consider a new color with at least three hits before the cut that is not removed, and let $i$ be its smallest index. At least one of its other hits has a different index $r$ with $\binom{t-i}{r-i}\le5$, so $i\ge t-5\ge j+1$. Hence all its hits before the cut are in the upper row, their indices are different, and each index $r>i$ satisfies $\binom{t-i}{r-i}\le5$. This leaves only the index sets
+\begin{equation}\label{eq:triples}
+  \{t-5,t-4,t-1\},\qquad\{t-4,t-3,t-1\},\qquad\{t-3,t-2,t-1\} .
+\end{equation}
+So the balance is $2-3=-1$. There is at most one color of this kind, because it has a hit with index $t-1$, and it is different from $u_0$, because $i>0$. We call it the \emph{loss color} of the cut $t$. We conclude that the sum of all balances and $2\delta$ is at least $-1$, and at least $0$ if there is no loss color.
+
+\emph{Choice of the cut.} We call $t$ with $j+6\le t\le m$ \emph{fresh} if $v_t$ is a new color without a hit before the cut $t$. Then $v_t\in N'$ and $\delta'=0$.
+
+Suppose first that there are two fresh cuts $t_1<t_2$. If $t_1$ has no loss color, the step with the cut $t_1$ is paid. Otherwise let $\beta$ be the loss color of $t_1$. It has no hit at $v_{t_1}$, because it has hits before the cut $t_1$ and $t_1$ is fresh. It has no later hit either: by Lemma~\ref{lem:spacing}(c), applied to the upper row, a fourth hit would have to follow immediately after the third one, which has index $t_1-1$. So $\beta$ has exactly three hits before the cut $t_2$, with one of the index sets in~\eqref{eq:triples} for $t=t_1$. Let $i$ be its smallest index. Since $t_2\ge t_1+1$, the coefficient $\binom{t_2-i}1$, $\binom{t_2-i}3$ or $\binom{t_2-i}2$, respectively, is at least $\binom61$, $\binom53$ or $\binom42$. All three numbers are at least $6$. So $\beta$ is removed at the cut $t_2$ and has balance $4-3=1$. It is new, different from $u_0$ and different from a loss color of $t_2$, and it was not used above to compensate anything. Hence the sum of all balances and $2\delta$ is at least $1-1=0$ for the cut $t_2$, and the step is paid.
+
+Suppose now that there is at most one fresh cut. We take $t=m$. There are $j+7$ entries before $v_{j+6}$. A new color that has a hit before the cut but none among these entries has its first hit at $v_{t'}$ for a fresh cut $t'<m$. So at most $j+8$ new colors have hits before the cut, and they have at most $4(j+8)$ hits. Among the $m-j$ entries $v_j,\dots,v_{m-1}$ there are therefore at least
+\[
+  m-j-4(j+8)=88-5j\ge18
+\]
+hits of old colors. If an old color has a hit $v_l$ with $l>j$, it has no hit with an index from $1$ to $l-1$, because $\binom li\ge6$ for these $i$. So the old hits among $v_{j+1},\dots,v_{m-1}$ belong to different colors. At least $16$ of these colors are different from $u_0$, and each of them has exactly one hit before the cut and thus balance $2-1=1$. These colors have no hit with index $0$ or $1$, so we did not use them above to compensate anything. Hence the sum of all balances and $2\delta-2\delta'$ is at least $16-1-2>0$, and the step is paid.
+\end{proof}
+
+\subsection{The last row}
+
+\begin{lemma}\label{lem:lastrow}
+Let $(X,N,O)$ be a state such that $[n]\setminus X$ is a row over $X$. Then $n-|X|+1\le P_2(X,N,O)$.
+\end{lemma}
+
+\begin{proof}
+The word of the row has $n-|X|+1$ entries, and all of them lie in $N\cup O$. By Lemma~\ref{lem:spacing}, new colors have at most four hits and old colors at most two hits at positions $\ge2$. So there are at most $4|N|+2|O|$ entries, not counting hits of old colors at the positions $0$ and $1$. If $u_0$ is old, these are at most $2=2\delta$ further entries. If $u_0$ is new and $u_1$ is old, there is one further entry, but $u_0$ has at most three hits, because four hits would include position $1$.
+\end{proof}
+
+\subsection{Selection}
+
+The rows needed in the previous lemmas are found with Ramsey's theorem. It is essential that the bounds do not depend on the number of colors.
+
+\begin{lemma}\label{lem:select}
+For all integers $1\le r<s$ there is a number $L(r,s)$ with the following property. Let $V$ be a set with at least $L(r,s)$ elements and let $g_1,g_2$ be colorings of the subsets of $V$ with arbitrary sets of colors. Then there is an $s$-subset $S\subseteq V$ such that for each $g\in\{g_1,g_2\}$ and each $i$ with $1\le i\le r$ one of the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item All $i$-subsets of $S$ have the same color under $g$.
+\item Every $S'\subseteq S$ with $|S'|\ge i$ has an $(i-1)$-subset $T$ such that the sets $T\cup\{x\}$ with $x\in S'\setminus T$ have pairwise different colors under $g$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix a linear order on $V$. For $g\in\{g_1,g_2\}$, $1\le\ell\le i\le r$ and an $(i+1)$-subset $E=\{e_1<\dots<e_{i+1}\}$ of $V$ we ask whether
+\[
+  g(E\setminus\{e_\ell\})=g(E\setminus\{e_{\ell+1}\}) .
+\]
+For fixed $i$ there are $2i$ questions, so the answers define a coloring of the $(i+1)$-subsets of $V$ with $2^{2i}$ colors. Applying Ramsey's theorem successively for $i=r,r-1,\dots,1$, we find that for $|V|$ sufficiently large there is an $s$-subset $S$ such that for each $g$, $i$ and $\ell$ the answer is the same for all $(i+1)$-subsets of $S$.
+
+Fix $g$ and $i$. Suppose first that the answer is yes for every $\ell$. Then two $i$-subsets of $S$ that agree except in their $\ell$-th elements have the same color, since they arise from their union in this way. Let $s_1<\dots<s_i$ be the smallest elements of $S$ and let $E=\{e_1<\dots<e_i\}\subseteq S$. We replace $e_1$ by $s_1$, then $e_2$ by $s_2$, and so on. Since $e_\ell\ge s_\ell$, the order is preserved, and the color never changes. So (a) holds.
+
+Now suppose that the answer is no for some $\ell$. Given $S'$, let $T$ consist of its $\ell-1$ smallest and its $i-\ell$ largest elements. If $x<y$ are two elements of $S'\setminus T$, they are the $\ell$-th and the $(\ell+1)$-st element of $E=T\cup\{x,y\}$. So $T\cup\{y\}$ and $T\cup\{x\}$ have different colors, and (b) holds.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:large}}
+
+Put
+\[
+  m=2048,\qquad H=L(m,4m+2B),\qquad M=2B+241H,
+\]
+\[
+  H'=L(120,360+M),\qquad Q=H'+360H .
+\]
+These numbers depend only on $B$. We show that $R_k(D_6)\le4k$ for every $k$ with $4k\ge L(2Q,6Q)$. The lower bound $4k\le R_k(D_5)\le R_k(D_6)$ is part of Theorem~\ref{thm:main}. Suppose for a contradiction that there is a $D_6$-free coloring $c$ of $\B_n$ with $n=4k$ and colors from a set $\Gamma$ of $k$ colors.
+
+\emph{The reserve.} We apply Lemma~\ref{lem:select} to the coloring $g(J)=c([n]\setminus J)$ of the subsets of $V=[n]$, with $r=2Q$ and $s=6Q$. If alternative (a) holds for all $i\le2Q$, let $R$ be a $2Q$-subset of the set $S$ that we obtain. Otherwise let $R=S$ and fix some $i_0\le2Q$ for which (b) holds. In both cases $|R|\ge2Q$.
+
+\emph{First phase.} We start with the state $(\emptyset,\Gamma,\emptyset)$ and make paid steps at price $\frac52$ in which we add only points outside $R$. By~\eqref{eq:account} and Lemma~\ref{lem:fewold}, $|O|\le2B$ holds for every state that we reach. We show that a further step is possible as long as at least $H$ points outside $X\cup R$ are left. Let $V$ be the set of these points and apply Lemma~\ref{lem:select} to $g(J)=c(X\cup J)$, with $r=m$ and $s=4m+2B$. If (a) holds for all $i\le m$, then every $m$-subset of $S$ is a row over $X$, and Lemma~\ref{lem:stepone} provides the step. Otherwise (b) holds for some $i\le m$. With $S'=S$ we get an $(i-1)$-set $T$ and $4m+2B-i+1$ points $x$ for which the sets $X\cup T\cup\{x\}$ have different colors. At most $2B$ of these colors are old. So there is a set $E$ of $4m-i+1$ such points for which the colors are new. Let $X'=X\cup T\cup E$ and turn these $4m-i+1$ colors from new to old. All these sets contain $X$, so their colors lie in $N\cup O$. Since $|E|\ge2$, each of the $4m-i+1$ colors occurs on a proper subset of $X'$, so we get a state. The price drops by at least
+\[
+  \tfrac32(4m-i+1)-2\ge\tfrac32(3m+1)-2\ge4m=|X'|-|X| ,
+\]
+where $2$ accounts for a possible change of $\delta$. So the step is paid.
+
+The first phase ends with a state $(X,N,O)$ with $X\cap R=\emptyset$ and $|O|\le2B$, for which fewer than $H$ points outside $X\cup R$ are left. It satisfies~\eqref{eq:account} for $\lambda=\frac52$ and hence also for $\lambda=2$.
+
+\emph{Second phase.} We now make paid steps at price $2$ until no point outside $X\cup R$ is left. Each step adds one of the remaining points $h$ outside $R$, at most $360$ points of $R$ and no other points, and it increases $|O|$ by at most $241$. So there are fewer than $H$ steps. Before each of them we have $|O|\le M$, and at least $2Q-360H\ge H'$ points of $R$ are not in $X$. Let $V$ be the set of these points, and apply Lemma~\ref{lem:select} to $g_1(J)=c(X\cup J)$ and $g_2(J)=c(X\cup\{h\}\cup J)$, with $r=120$ and $s=360+M$. If (a) holds for $g_1$ and $g_2$ and all $i\le120$, then we choose a $120$-subset of $S$ and apply Lemma~\ref{lem:steptwo}. Otherwise (b) holds for one of the two colorings and some $i\le120$. Let $Y=X$ or $Y=X\cup\{h\}$, respectively. We get an $(i-1)$-set $T$ and $360+M-i+1\ge M+241$ points $x$ for which the sets $Y\cup T\cup\{x\}$ have different colors. At most $M$ of these colors are old. So there is a set $E$ of $241$ such points for which the colors are new. Let $X'=X\cup\{h\}\cup T\cup E$ and turn these $241$ colors from new to old. As before, we get a state. The price drops by at least
+\[
+  2\cdot241-2=480\ge i+241=|X'|-|X| ,
+\]
+so the step is paid. It adds $i+240\le360$ points of $R$.
+
+\emph{The contradiction.} After the second phase we have a state $(X,N,O)$ with $R':=[n]\setminus X\subseteq R$ and
+\[
+  P_2(X,N,O)\le n-|X|=|R'|=:z ,\qquad z\ge|R|-360H\ge|R|-Q .
+\]
+Suppose first that (a) holds for the reserve for all $i\le2Q$. For $J\subseteq R'$ the set $X\cup J$ is the complement of $R'\setminus J$, and $R'\setminus J$ is a subset of $R$ with $z-|J|\le2Q$ elements. So the color of $X\cup J$ depends only on $|J|$, and $R'$ is a row over $X$. Lemma~\ref{lem:lastrow} gives $z+1\le P_2(X,N,O)\le z$, a contradiction.
+
+Otherwise $|R|=6Q$, so $z\ge5Q$, and (b) holds for $i_0\le2Q$. With $S'=R'$ we get an $(i_0-1)$-set $T\subseteq R'$ such that the $z-i_0+1$ sets $[n]\setminus(T\cup\{x\})$ with $x\in R'\setminus T$ have different colors. All these sets contain $X$, so their colors lie in $N\cup O$. Every color in $N\cup O$ contributes at least $2$ to the price. Hence
+\[
+  z\ge P_2(X,N,O)\ge2(z-i_0+1)\ge2z-4Q+2 ,
+\]
+so $z\le4Q-2$, a contradiction. This proves Theorem~\ref{thm:large}.\qed
+
+\begin{remark}
+The large numbers come from Lemma~\ref{lem:select} and from the constant $B$. The numbers $2048$ and $120$ are chosen for a short proof. In Lean we have verified Lemma~\ref{lem:stepone} in a stronger form: a row with $12$ points suffices, and only the levels up to $11$ have to be homogeneous.
+\end{remark}
 
 \section{At most seven colors}\label{sec:seven}
 
@@ -524,7 +748,7 @@ The cases $k\le5$ are contained in the Lean source. They use $\mathrm{A}(j,2)$ f
 
 \section{Formal verification}\label{sec:lean}
 
-Theorems~\ref{thm:main} and~\ref{thm:seven} and the limits have been verified in Lean~4 (version 4.37.1) with Mathlib (version 4.37.1). The formal statements use the following poset and otherwise only notions from Mathlib. A copy is an order embedding (\(\hookrightarrow\)\texttt{o}) into \texttt{Finset (Fin n)}, ordered by inclusion.
+Theorems~\ref{thm:large}, \ref{thm:main} and~\ref{thm:seven} and the limits have been verified in Lean~4 (version 4.37.1) with Mathlib (version 4.37.1). The formal statements use the following poset and otherwise only notions from Mathlib. A copy is an order embedding (\(\hookrightarrow\)\texttt{o}) into \texttt{Finset (Fin n)}, ordered by inclusion.
 {\small
 \begin{alltt}
 inductive D (j : \(\mathbb{N}\)) where
@@ -537,7 +761,17 @@ instance : PartialOrder (D j) where
   ...
 \end{alltt}
 }
-\noindent Theorem~\ref{thm:main} reads as follows (\emph{Hauptsatz} is German for main theorem).
+\noindent We omit the namespace \texttt{Gutachten} of \texttt{D} below. Theorem~\ref{thm:large} reads as follows.
+{\small
+\begin{alltt}
+theorem large_values : \(\exists\) K : \(\mathbb{N}\), \(\forall\) k : \(\mathbb{N}\), K \(\le\) k \(\to\)
+    IsLeast \{n | \(\forall\) c : Finset (Fin n) \(\to\) Fin k,
+      \(\exists\) f : D 5 \(\hookrightarrow\)o Finset (Fin n), \(\exists\) t, \(\forall\) x, c (f x) = t\} (4 * k) \(\land\)
+    IsLeast \{n | \(\forall\) c : Finset (Fin n) \(\to\) Fin k,
+      \(\exists\) f : D 6 \(\hookrightarrow\)o Finset (Fin n), \(\exists\) t, \(\forall\) x, c (f x) = t\} (4 * k)
+\end{alltt}
+}
+\noindent Theorem~\ref{thm:main} is the following statement, named \texttt{hauptsatz} (main theorem) in the first version of this article.
 {\small
 \begin{alltt}
 theorem hauptsatz : \(\exists\) B : \(\mathbb{N}\), \(\forall\) k : \(\mathbb{N}\), 1 \(\le\) k \(\to\) \(\exists\) a b : \(\mathbb{N}\),
@@ -560,9 +794,11 @@ theorem exact_values (k : \(\mathbb{N}\)) (_ : 1 \(\le\) k) (le : k \(\le\) 7) :
 }
 \noindent The proofs use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In particular, no computation is trusted to compiled code. All searches are evaluated by the Lean kernel. The files with search trees and tables were written by programs, but how they were found plays no role for their correctness.
 
-The proof of Theorem~\ref{thm:main} consists of ten files with about 2300 lines. It follows the argument in the text, with small differences. Probabilities are replaced by sums over all permutations of $[r]$, the constants are different, and the version of Ramsey's theorem for $s$-sets that we need is proved from scratch. Lean asserts only that a constant exists. It does not check the values of $t$, $J$, $V$ and $r_0$ in Section~\ref{sec:replace} or the numbers $25$ and $33$ in Section~\ref{sec:homogeneous}. The proof of Theorem~\ref{thm:seven} consists of 93 further files with about 47\,000 lines, most of them generated trees and tables.
+The proof of Theorem~\ref{thm:main} consists of ten files with about 2300 lines. It follows the argument in the text, with small differences. Probabilities are replaced by sums over all permutations of $[r]$, the constants are different, and the version of Ramsey's theorem for $s$-sets that we need is proved from scratch. Lean asserts only that a constant exists. It does not check the values of $t$, $J$, $V$ and $r_0$ in Section~\ref{sec:replace} or the numbers $25$ and $33$ in Section~\ref{sec:homogeneous}. The proof of Theorem~\ref{thm:large} from the bound~\eqref{eq:descent} consists of 26 further files with about 2400 lines. It has the same structure as Section~\ref{sec:large}, but some details differ. In particular, Lemma~\ref{lem:stepone} is proved with a finite search tree for rows with $12$ points, the constant $Q$ is larger by one, and Lean asserts only that $K$ exists.
 
-Table~\ref{tab:trust} summarizes what supports each statement. Once the compiled Mathlib files are in place, a clean build took under five minutes on a six-core desktop computer, and the independent replay with \texttt{leanchecker} about 15 minutes. The Lean source and the script for the examples are archived at \url{https://doi.org/10.5281/zenodo.25657586}.
+The proof of Theorem~\ref{thm:seven} consists of 93 further files with about 47\,000 lines, most of them generated trees and tables.
+
+Table~\ref{tab:trust} summarizes what supports each statement. Once the compiled Mathlib files are in place, a clean build took under five minutes on a six-core desktop computer, and the independent replay with \texttt{leanchecker} about 15 minutes. The Lean source, the search programs and the script for the examples are archived at \url{https://doi.org/10.5281/zenodo.25657585}, which leads to the latest version.
 
 \begin{table}[ht]
 \centering\small
@@ -570,7 +806,8 @@ Table~\ref{tab:trust} summarizes what supports each statement. Once the compiled
 \toprule
 Statement & Proof in the text & Lean\\
 \midrule
-Theorem~\ref{thm:main} & complete & yes, constant not explicit\\
+Theorem~\ref{thm:large} & complete & yes, $K$ not explicit\\
+Theorem~\ref{thm:main} & complete & yes, $C$ not explicit\\
 Theorem~\ref{thm:seven}, lower bound & complete & yes\\
 Theorem~\ref{thm:seven}, upper bound & Lemmas~\ref{lem:three}, \ref{lem:local}, \ref{lem:chain} & yes\\
 Lemma~\ref{lem:diagonal} & sketch & yes\\
@@ -583,13 +820,21 @@ Theorem~\ref{thm:local} & outline & yes\\
 \label{tab:trust}
 \end{table}
 
+\section*{Research system}
+
+The results were obtained with a research system that the author developed for this project, with AI agents writing much of its code. It keeps a register of all statements with their status and evidence, and a list of failed approaches. Before a new task starts, it compares the task with everything already done, to avoid repeated work. It then runs several agents in separate copies of the project. A result is marked as checked only after it has been confirmed by Lean, by a second program or by a reader, usually another AI agent, who does not know how it was found. Search programs written for this project produced the generated Lean files used for Theorem~\ref{thm:seven}. They are archived together with the Lean source.
+
 \section*{Use of AI}
 
-This work was done with extensive use of AI systems. Agents based on OpenAI Codex and Anthropic's Claude contributed to finding the proof, formalizing it in Lean, searching the literature and writing this text. The author directed the project and takes responsibility for the content.
+This work was done with extensive use of AI systems. Agents based on OpenAI Codex and Anthropic's Claude contributed to finding the proofs, formalizing them in Lean, searching the literature and writing this text. The author directed the project and takes responsibility for the content.
+
+\section*{Versions}
+
+The first version of this article, of 26 December 2026, contained Theorems~\ref{thm:main} and~\ref{thm:seven}. This version adds Theorem~\ref{thm:large} with its proof in Section~\ref{sec:large}.
 
 \section*{License}
 
-This article is available under the Creative Commons Attribution 4.0 International license (CC BY 4.0). The Lean source and the script are available under the Apache License 2.0.
+This article is available under the Creative Commons Attribution 4.0 International license (CC BY 4.0). The Lean source, the search programs and the script are available under the Apache License 2.0.
 
 \begin{thebibliography}{99}
 

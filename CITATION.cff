@@ -7,8 +7,8 @@ authors:
     given-names: Dustin
     affiliation: "Zander Research"
     email: kontakt@datenpflege-nord.de
-doi: 10.5281/zenodo.25657586
+doi: 10.5281/zenodo.25657585
 repository-code: "https://github.com/DatenpflegeNordHL/Zander-KI-Research"
 license: Apache-2.0
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-26

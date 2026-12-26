@@ -30,7 +30,7 @@
 | `Gemeinsam.lean` | Six colours, dimension 18, with exactly one common anchor |
 | `Graph17.lean` | Graph obstruction on seventeen points |
 | `Oben.lean` | The upper boundary of a colouring and the descent from it |
-| `Zwanzig.lean` | Count on twenty points and the step from two anchors to three |
+| `Zwanzig.lean` | Count on twenty points and the step from three anchors to two |
 | `Elf.lean` | An incidence count on twenty-one points |
 | `Elfer3.lean` | Some dual singleton is not of the top colour, for (6,3) and (7,4) |
 | `Diagonale.lean` | Step from two anchors to colourings of the full cube |
@@ -44,7 +44,7 @@
 | `Neun.lean` | Two colours on nine points |
 | `Zehn.lean` | Every ten points carry all three pair colours; soundness of the checker |
 | `ZehnKopf.lean` | Checker and patterns for the search on ten points (generated) |
-| `ZehnBaum.lean` | All patterns of the search on ten points are refuted |
+| `ZehnBaum.lean` | All patterns of the search on ten points are refuted (generated) |
 | `ZehnBaumA.lean` to `ZehnBaumC.lean` | Search trees for ten points (generated) |
 | `Mehr9.lean` | One colour is the majority on every nine points |
 | `Mehr9Kopf.lean` | Checker and patterns for the search on nine points (generated) |
@@ -55,7 +55,7 @@
 | `Mehr9Graph.lean` | Soundness of that checker and the weighting that ends each graph |
 | `Mehr9BaumA.lean` to `Mehr9BaumH.lean` | Trees for the mixed seven-sets (generated) |
 | `Mehr9BaumI.lean` to `Mehr9BaumR.lean` | Trees with a fixed graph (generated) |
-| `Mehr9Alle.lean` | The generated trees put together |
+| `Mehr9Alle.lean` | The generated trees put together (generated) |
 | `Mehr9Ende.lean` | Every graph of the third colour is excluded (generated) |
 | `DrittWelt.lean` | Majority and minority colours; counting pairs |
 | `DrittLokal.lean` | Small configurations excluded in the graph of a minority colour |

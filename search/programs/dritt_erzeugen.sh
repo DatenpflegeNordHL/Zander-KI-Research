@@ -1,5 +1,5 @@
 #!/bin/bash
-# Erzeugt DrittTafel, DrittCodes, DrittBaumA bis E und DrittBaum neu, etwa fünf Minuten, ein Kern.
+# Erzeugt DrittTafel, DrittCodes, DrittBaumA bis E und DrittBaum neu, wenige Minuten, ein Kern.
 # Aufruf: bash dritt_erzeugen.sh [Zielordner]   (Vorgabe: dieser Ordner)
 # Alle übrigen Dritt*.lean sind von Hand geschrieben.
 set -eu; cd "$(dirname "$0")"; export PYTHONDONTWRITEBYTECODE=1

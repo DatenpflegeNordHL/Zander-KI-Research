@@ -1,6 +1,6 @@
 # Search programs
 
-The proof of the local exclusion on 24 points, which Theorem 2 uses for seven colors, contains three finite searches, on nine, ten and eleven points. The programs in `programs/` found the search trees and wrote them as Lean files. They are included so that others can see how the trees were made and can run the searches again.
+The proof of the local exclusion on 24 points, which Theorem 1.3 uses for seven colors, contains three finite searches, on nine, ten and eleven points. The programs in `programs/`, developed by Dustin Zander with the help of AI agents, found the search trees and wrote them as Lean files. They are included so that others can see how the trees were made and can run the searches again.
 
 **The proofs do not depend on these programs.** Lean checks every tree in its kernel, whatever wrote it.
 

@@ -3,7 +3,7 @@
 Usage: python3 check_examples.py
 1. Block coloring of B_n for n = 4k-1 and k = 1, 2, 3: no monochromatic induced D_5, which colors
    are forked, the cost, and the loss of a set of each size (Examples 2.3 and 2.4).
-2. The weights of Example 7.6, with exact fractions.
+2. The weights of Example 8.6, with exact fractions.
 """
 from fractions import Fraction
 from math import comb
