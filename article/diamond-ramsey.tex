@@ -563,7 +563,7 @@ theorem exact_values (k : \(\mathbb{N}\)) (_ : 1 \(\le\) k) (le : k \(\le\) 7) :
 
 The proof of Theorem~\ref{thm:main} consists of ten files with about 2300 lines. It follows the argument in the text, with small differences. Probabilities are replaced by sums over all permutations of $[r]$, the constants are different, and the version of Ramsey's theorem for $s$-sets that we need is proved from scratch. Lean asserts only that a constant exists. It does not check the values of $t$, $J$, $V$ and $r_0$ in Section~\ref{sec:replace} or the numbers $25$ and $33$ in Section~\ref{sec:homogeneous}. The proof of Theorem~\ref{thm:seven} consists of 93 further files with about 47\,000 lines, most of them generated trees and tables.
 
-Table~\ref{tab:trust} summarizes what supports each statement. Once the compiled Mathlib files are in place, a clean build took under five minutes on a six-core desktop computer, and the independent replay with \texttt{leanchecker} about 15 minutes. \todo{public archive with the Lean source and a DOI}
+Table~\ref{tab:trust} summarizes what supports each statement. Once the compiled Mathlib files are in place, a clean build took under five minutes on a six-core desktop computer, and the independent replay with \texttt{leanchecker} about 15 minutes. The Lean source and the script for the examples are archived at \url{https://doi.org/10.5281/zenodo.25657586}.
 
 \begin{table}[ht]
 \centering\small
