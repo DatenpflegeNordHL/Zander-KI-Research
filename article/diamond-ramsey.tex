@@ -91,7 +91,7 @@ $R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le7$.
 
 For $D_5$ these values were announced earlier in the public project~\cite{Leyu}. For $D_6$ we know of no earlier claim.
 
-Table~\ref{tab:known} lists the bounds that we are aware of. All upper bounds by other authors have a leading coefficient larger than $4$. For values of $k$ of practical size with $k\ge8$ they are nevertheless better than ours, because our constant $C$ is enormous and we make no attempt to optimize it. We have not checked the results of the public projects. The project~\cite{Leyu} also announces, without a public proof, that the corresponding number for the fork obtained from $D_j$ by deleting the minimum is $k+O_j(1)$. The project AFTD~\cite{AFTD} lists $R_k(D_5)=4k$ as an open problem. For two colors see~\cite{AWdiag,Octopus}, and for further multicolor results see~\cite{CS,KMOW,TYM,TWLZ}.
+Table~\ref{tab:known} lists the bounds that we are aware of. All upper bounds by other authors that hold for all $k$ have a leading coefficient larger than $4$. For values of $k$ of practical size with $k\ge8$ they are nevertheless better than ours, because our constant $C$ is enormous and we make no attempt to optimize it. We have not checked the results of the public projects. The project~\cite{Leyu} also announces, without a public proof, that the corresponding number for the fork obtained from $D_j$ by deleting the minimum is $k+O_j(1)$. The project AFTD~\cite{AFTD} lists $R_k(D_5)=4k$ as an open problem. For two colors see~\cite{AWdiag,Octopus}, and for further multicolor results see~\cite{CS,KMOW,TYM,TWLZ}.
 
 \begin{table}[ht]
 \centering\small
@@ -394,7 +394,7 @@ Figure~\ref{fig:seven} shows the order in which the statements are proved. The a
   \draw[->] (loc) to[bend right=22] (a73); \draw[->] (a73)--(a72); \draw[->] (a62)--(a72);
   \draw[->] (a72)--(r7); \draw[->] (a62)--(r7); \draw[->] (a63) to[bend left=28] (r6);
 \end{tikzpicture}
-\caption{Structure of the proof of Theorem~\ref{thm:seven}. The statements in gray boxes are proved only in the Lean source, except for Lemma~\ref{lem:chain} itself. The bounds $R_j\le4j$ for smaller $j$ are also used.}
+\caption{Structure of the proof of Theorem~\ref{thm:seven}. The statements in gray boxes are proved only in the Lean source, except for Lemma~\ref{lem:chain} itself. The last steps use Lemma~\ref{lem:diagonal}, which is only sketched, and $R_j\le4j$ for smaller $j$.}
 \label{fig:seven}
 \end{figure}
 
