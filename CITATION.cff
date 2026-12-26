@@ -6,6 +6,7 @@ authors:
   - family-names: Zander
     given-names: Dustin
     affiliation: "Zander Research"
+    email: kontakt@datenpflege-nord.de
 repository-code: "https://github.com/DatenpflegeNordHL/Zander-KI-Research"
 license: Apache-2.0
 version: 0.1.0
