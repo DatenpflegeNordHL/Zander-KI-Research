@@ -27,10 +27,14 @@ For D₅ and k ≤ 7 the values were announced earlier in [leyu2008/five-diamond
 - `lean/`: the Lean package. Its [README](lean/README.md) explains how to check it.
 - `examples/check_examples.py`: recomputes the worked examples of the article in a few seconds with plain Python.
 
+## Citation
+
+Dustin Zander, *Multicolor Ramsey numbers of the five- and six-diamond in the Boolean lattice*, 2026, [doi:10.5281/zenodo.25657586](https://doi.org/10.5281/zenodo.25657586).
+
 ## Use of AI
 
 Agents based on OpenAI Codex and Anthropic's Claude contributed extensively to finding the proofs, to the formalization and to the text. The author directed the project and takes responsibility for the content.
 
 ## License
 
-The Lean code and the Python script are released under the [Apache License 2.0](lean/LICENSE).
+The article in `article/` is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code and the Python script are released under the [Apache License 2.0](lean/LICENSE).
