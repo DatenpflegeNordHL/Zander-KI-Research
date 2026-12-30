@@ -5,12 +5,26 @@ Released under the Apache License 2.0 as described in the file LICENSE.
 import SevenColors.Sieben
 import SevenColors.Schluss7
 
-/-! The values up to six colours, and the value 28 for seven colours.
-
-`sieben_bedingt` has the single hypothesis `Lokal25`, a finite exclusion that is not proved in
-this module. -/
-
 namespace Kern
+
+/-- If three anchors suffice for every `k ≥ 7`, so do two for every `k ≥ 6`. -/
+theorem anker2_alle (h : ∀ q, 5 ≤ q → Anker (q+2) 3 (4*q+5)) :
+    ∀ q, 4 ≤ q → Anker (q+2) 2 (4*q+7) := by
+  intro q
+  induction q using Nat.strong_induction_on with
+  | _ q ih =>
+    intro four
+    rcases (by omega : q = 4 ∨ 5 ≤ q) with rfl | five
+    · exact anker62
+    · obtain ⟨r, rfl⟩ : ∃ r, q = r+1 := ⟨q-1, by omega⟩
+      exact Anker.zwei four (h _ five) (ih r (by omega) (by omega))
+        (voll_bis (r+1) (fun j a b => ih j (by omega) a) (r+1) le_rfl).raute
+
+/-- **The formula under A(k,3) for `k ≥ 7`.** -/
+theorem formel (h : ∀ q, 5 ≤ q → Anker (q+2) 3 (4*q+5)) (k : ℕ) :
+    IsLeast (dimensionen k 5) (4*k) ∧ IsLeast (dimensionen k 6) (4*k) := by
+  have up := (voll_bis k (fun q a _ => anker2_alle h q a) k le_rfl).raute
+  exact ⟨kleinste up (by omega) (by omega), kleinste up (by omega) (by omega)⟩
 
 /-- Up to six colours without any hypothesis. -/
 theorem bis_sechs (k : ℕ) (le : k ≤ 6) :

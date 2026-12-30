@@ -30,7 +30,7 @@
 \author{Dustin Zander}
 \address{Zander Research, L\"ubeck, Germany}
 \email{kontakt@datenpflege-nord.de}
-\date{26 December 2026}
+\date{30 December 2026}
 
 \begin{document}
 
@@ -39,7 +39,7 @@ Let $D_j$ be the poset with a minimum, a maximum and $j$ pairwise incomparable e
 \[
   R_k(D_5)=R_k(D_6)=4k\qquad\text{for every } k\ge K .
 \]
-We also prove $R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le7$, and $4k\le R_k(D_5)\le R_k(D_6)\le 4k+C$ with one constant $C$ for all $k\ge1$. The bound with the constant $C$ is a step in the proof of the first result. Its proof restricts the coloring to an interval on which it is extremal for a suitable cost function, and shows that the dimension of an extremal coloring is bounded independently of the number of colors. For the exact value for large $k$ we move upwards in the lattice and charge every step to colors that disappear or occur again. The number $K$ is enormous, and we do not compute it. The proof for at most seven colors is computer-assisted. All three theorems have been formally verified in Lean~4.
+We also prove $R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le10$, and $4k\le R_k(D_5)\le R_k(D_6)\le 4k+C$ with one constant $C$ for all $k\ge1$. A separate and longer argument shows that $C=999\,430$ suffices. The bound with an unspecified constant $C$ is a step in the proof of the first result. Its proof restricts the coloring to an interval on which it is extremal for a suitable cost function, and shows that the dimension of an extremal coloring is bounded independently of the number of colors. For the exact value for large $k$ we move upwards in the lattice and charge every step to colors that disappear or occur again. The number $K$ is enormous, and we do not compute it. The proofs for at most ten colors and for the explicit constant are computer-assisted, and we give only parts and outlines of them in the text. All four theorems have been formally verified in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -89,12 +89,20 @@ There is a constant $C$ such that for every $k\ge1$
 In particular, $R_k(D_5)/k$ and $R_k(D_6)/k$ tend to $4$ as $k\to\infty$. For small $k$ we obtain the exact values.
 
 \begin{theorem}\label{thm:seven}
-$R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le7$.
+$R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le10$.
 \end{theorem}
 
-For $D_5$ the values in Theorem~\ref{thm:seven} were announced earlier in the public project~\cite{Leyu}. For $D_6$ we know of no earlier claim.
+For $D_5$ and $k\le7$ these values were announced earlier in the public project~\cite{Leyu}. For $D_5$ and $8\le k\le10$, and for $D_6$, we know of no earlier claim.
 
-Table~\ref{tab:known} lists the bounds that we are aware of. All upper bounds by other authors that hold for all $k$ have a leading coefficient larger than $4$. For values of $k$ of practical size with $k\ge8$ they are nevertheless better than ours, because our numbers $K$ and $C$ are enormous and we make no attempt to optimize them. We have not checked the results of the public projects. The project~\cite{Leyu} also announces, without a public proof, that the corresponding number for the fork obtained from $D_j$ by deleting the minimum is $k+O_j(1)$. The project AFTD~\cite{AFTD} lists $R_k(D_5)=4k$ as an open problem. For two colors see~\cite{AWdiag,Octopus}, and for further multicolor results see~\cite{CS,KMOW,TYM,TWLZ}.
+The proof of Theorem~\ref{thm:main} gives no usable value of $C$. By a different and much longer argument we obtain an explicit one.
+
+\begin{theorem}\label{thm:explicit}
+$R_k(D_5)\le R_k(D_6)\le 4k+999\,430$ for every $k\ge1$.
+\end{theorem}
+
+With the lower bound $4k$, Theorem~\ref{thm:explicit} contains Theorem~\ref{thm:main}. We keep both, because Theorem~\ref{thm:main} has a short proof that is printed here in full, whereas for Theorem~\ref{thm:explicit} the text contains only an outline and the Lean source is the proof.
+
+Table~\ref{tab:known} lists the bounds that we are aware of. All upper bounds by other authors that hold for all $k$ have a leading coefficient larger than $4$. For values of $k$ of practical size with $k\ge11$ they are nevertheless better than ours, because the constant in Theorem~\ref{thm:explicit} is large. For $D_6$, Theorem~\ref{thm:explicit} improves the bound $6k$ from $k=499\,716$ on. For $D_5$ it improves the bound $5k$ from $k=999\,431$ on, but the bound $\lceil4.196735k\rceil$ only when $k$ exceeds about $5.1$ million. We did not try to find the smallest constant that the method gives. We have not checked the results of the public projects. The project~\cite{Leyu} also announces, without a public proof, that the corresponding number for the fork obtained from $D_j$ by deleting the minimum is $k+O_j(1)$. The project AFTD~\cite{AFTD} lists $R_k(D_5)=4k$ as an open problem. For two colors see~\cite{AWdiag,Octopus}, and for further multicolor results see~\cite{CS,KMOW,TYM,TWLZ}.
 
 \begin{table}[ht]
 \centering\small
@@ -111,23 +119,24 @@ $R_8(D_5)\le33$ & $k=8$ & \cite{Leyu} & public repository\\
 \midrule
 $R_k(D_5)=R_k(D_6)=4k$ & $k\ge K$ & Theorem~\ref{thm:large} & proof in the text, Lean\\
 $R_k(D_5)\le R_k(D_6)\le4k+C$ & all $k$ & Theorem~\ref{thm:main} & proof in the text, Lean\\
-$R_k(D_5)=R_k(D_6)=4k$ & $k\le7$ & Theorem~\ref{thm:seven} & computer-assisted, Lean\\
+$R_k(D_5)=R_k(D_6)=4k$ & $k\le10$ & Theorem~\ref{thm:seven} & computer-assisted, Lean\\
+$R_k(D_5)\le R_k(D_6)\le4k+999\,430$ & all $k$ & Theorem~\ref{thm:explicit} & computer-assisted, Lean\\
 \bottomrule
 \end{tabular}
 
 \medskip
-\caption{Known and claimed bounds, as of 26 December 2026.}
+\caption{Known and claimed bounds, as of 30 December 2026.}
 \label{tab:known}
 \end{table}
 
 Theorems~\ref{thm:large} and~\ref{thm:seven} leave a finite but enormous range of values of $k$.
 
 \begin{question}
-Is $R_k(D_5)=R_k(D_6)=4k$ also for $8\le k<K$?
+Is $R_k(D_5)=R_k(D_6)=4k$ also for $11\le k<K$?
 \end{question}
 
 \subsection*{Outline}
-For all three theorems it suffices to bound $R_k(D_6)$ from above. We begin with Theorem~\ref{thm:main}. Given a coloring without a monochromatic induced $D_6$, we charge one unit for each color that occurs and a second unit for each color that contains a \emph{fork}, that is, six pairwise incomparable sets below a common set. The color of the empty set contains no fork, so the total cost is at most $2k-1$. We repeatedly pass to an interval $\{X: X\supseteq A\}$ whenever this lowers the cost by at least $|A|/2$. When this is no longer possible, every nonempty $A$ satisfies the strict inequality~\eqref{eq:extremal} below. We call such colorings extremal. The theorem follows once the dimension of an extremal coloring is bounded independently of the number of colors (Proposition~\ref{prop:bounded}).
+For all four theorems it suffices to bound $R_k(D_6)$ from above. We begin with Theorem~\ref{thm:main}. Given a coloring without a monochromatic induced $D_6$, we charge one unit for each color that occurs and a second unit for each color that contains a \emph{fork}, that is, six pairwise incomparable sets below a common set. The color of the empty set contains no fork, so the total cost is at most $2k-1$. We repeatedly pass to an interval $\{X: X\supseteq A\}$ whenever this lowers the cost by at least $|A|/2$. When this is no longer possible, every nonempty $A$ satisfies the strict inequality~\eqref{eq:extremal} below. We call such colorings extremal. The theorem follows once the dimension of an extremal coloring is bounded independently of the number of colors (Proposition~\ref{prop:bounded}).
 
 In Section~\ref{sec:average} we show that in an extremal coloring a random $t$-set has on average at most $6t$ colors among its $i$-subsets for every $i$ with $2\le i\le t$, although there are $\binom ti$ of them. Hence most small sets keep their color under many replacements of a single point (Section~\ref{sec:replace}). Ramsey's theorem for $8$-sets then yields eight points on which the color of an $i$-subset depends only on $i$, for $2\le i\le7$ (Section~\ref{sec:homogeneous}). This contradicts~\eqref{eq:extremal} on sets of size at most eight (Section~\ref{sec:eight}). Figure~\ref{fig:roadmap} shows how the steps depend on each other.
 
@@ -151,7 +160,9 @@ In Section~\ref{sec:average} we show that in an extremal coloring a random $t$-s
 
 For Theorem~\ref{thm:large} suppose that $\B_n$ with $n\ge4k$ has a $D_6$-free coloring with $k$ colors. In Section~\ref{sec:large} we move from the empty set upwards to larger and larger sets $X$. Roughly speaking, a color is \emph{old} if we have already seen it on a proper subset of $X$, and \emph{new} otherwise. A new color is worth four points and an old one fewer, and we choose each step such that the colors that disappear above $X$ or turn from new to old pay for the points that we add. The key idea is to use two different values for the old colors. As long as an old color is worth $5/2$, the bound~\eqref{eq:descent} from the proof of Theorem~\ref{thm:main} shows that there is only a bounded number of old colors. This allows us to choose the steps until only a bounded number of points is left. Only then do we lower the value of the old colors to $2$, which makes it possible to use up the remaining points. In the end we would have paid for more sets on a chain than we could afford, a contradiction.
 
-The proof of Theorem~\ref{thm:seven} in Section~\ref{sec:seven} is independent of this. It uses induction on the number of colors for a stronger statement in which some colors contain no fork.
+The proof of Theorem~\ref{thm:seven} in Section~\ref{sec:seven} is independent of this. It uses induction on the number of colors for stronger statements in which some colors contain no fork. We print parts of the argument for at most seven colors and outline the additional steps for eight, nine and ten.
+
+Section~\ref{sec:explicit} outlines the proof of Theorem~\ref{thm:explicit}. It starts from the same loss inequality as the proof of Theorem~\ref{thm:main}, but replaces Ramsey's theorem by estimates for the degrees of the graphs that the colors form on the pairs of points. Section~\ref{sec:lean} describes the formal verification.
 
 \section{Costs and extremal colorings}
 
@@ -585,9 +596,9 @@ so $z\le4Q-2$, a contradiction. This proves Theorem~\ref{thm:large}.\qed
 The large numbers come from Lemma~\ref{lem:select} and from the constant $B$. The numbers $2048$ and $120$ are chosen for a short proof. In Lean we have verified Lemma~\ref{lem:stepone} in a stronger form: a row with $12$ points suffices, and only the levels up to $11$ have to be homogeneous.
 \end{remark}
 
-\section{At most seven colors}\label{sec:seven}
+\section{At most ten colors}\label{sec:seven}
 
-In this section we prove Theorem~\ref{thm:seven}. The lower bound was shown in the proof of Theorem~\ref{thm:main}. For the upper bound, parts of the argument are finite case analyses that we do not print. For those the Lean source is the proof. We say so at each place.
+In this section we prove Theorem~\ref{thm:seven}. The lower bound was shown in the proof of Theorem~\ref{thm:main}. For the upper bound, parts of the argument are finite case analyses that we do not print. For those the Lean source is the proof. We say so at each place. Sections~\ref{sub:anchors} to~\ref{sub:weights} treat at most seven colors, and Section~\ref{sub:ten} outlines the steps for eight, nine and ten.
 
 \subsection{Anchors}\label{sub:anchors}
 As before, an anchor is a color without a fork. We say \emph{above $X$} for the sets that properly contain $X$. They correspond to the nonempty subsets of a set with $n-|X|$ points. If $X$ has color $t$ in a $D_6$-free coloring, then there is no fork of color $t$ above $X$, so $t$ is an anchor above $X$. This is the reason for the following statement, in which $2\le b\le k$ and the empty set receives no color.
@@ -619,7 +630,7 @@ Figure~\ref{fig:seven} shows the order in which the statements are proved. The a
   \draw[->] (loc) to[bend right=22] (a73); \draw[->] (a73)--(a72); \draw[->] (a62)--(a72);
   \draw[->] (a72)--(r7); \draw[->] (a62)--(r7); \draw[->] (a63) to[bend left=28] (r6);
 \end{tikzpicture}
-\caption{Structure of the proof of Theorem~\ref{thm:seven}. The statements in gray boxes are proved only in the Lean source, except for Lemma~\ref{lem:chain} itself. The last steps use Lemma~\ref{lem:diagonal}, which is only sketched, and $R_j\le4j$ for smaller $j$.}
+\caption{Structure of the proof of Theorem~\ref{thm:seven} for six and seven colors. The statements in gray boxes are proved only in the Lean source, except for Lemma~\ref{lem:chain} itself. The last steps use Lemma~\ref{lem:diagonal}, which is only sketched, and $R_j\le4j$ for smaller $j$.}
 \label{fig:seven}
 \end{figure}
 
@@ -680,7 +691,7 @@ The rules pass to subsets of the ground set. So Theorem~\ref{thm:local} and Lemm
 \end{enumerate}
 The case analyses in steps 1 to 4 are given to Lean as explicit decision trees, which its kernel checks.
 
-\subsection{Chain weights}
+\subsection{Chain weights}\label{sub:weights}
 The remaining statements $\mathrm{A}(5,2)$, $\mathrm{A}(6,3)$, $\mathrm{A}(7,4)$ and those for fewer colors reduce to colorings of $\B_d$ without $\emptyset$ and $[d]$ in which some colors are restricted from below, some from above. The main tool is a weighted count along a random maximal chain. We state it and give one example, so that a reader can recompute the certificates.
 
 Consider a $D_6$-free coloring of all subsets of $[d]$ except $\emptyset$ and $[d]$. A \emph{lower anchor} is a color without a fork. An \emph{upper anchor} is a color without a dual fork, that is, no six pairwise incomparable sets of this color properly contain a common set of this color. A \emph{common anchor} is a color without six pairwise incomparable sets. It is counted among both the lower and the upper anchors. For weights $w_0,\dots,w_d\ge0$ with $w_0=w_d=0$ and $0\le i\le j\le d$ put
@@ -739,17 +750,154 @@ Lemma~\ref{lem:diagonal} & $24$, $28$ & \texttt{Diagonale}\\
 \end{tabular}
 
 \medskip
-\caption{The parts of the proof of Theorem~\ref{thm:seven} in the Lean source.}
+\caption{The parts of the proof of Theorem~\ref{thm:seven} for at most seven colors in the Lean source, in the folder \texttt{SevenColors}.}
 \label{tab:anchors}
 \end{table}
 
-\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+\begin{proof}[Proof of Theorem~\ref{thm:seven} for $k\le7$]
 The cases $k\le5$ are contained in the Lean source. They use $\mathrm{A}(j,2)$ for $j\le5$, chain weights for $k=4,5$ and separate arguments for $k\le3$. We have $\mathrm{A}(5,2)$, $\mathrm{A}(6,3)$ and $\mathrm{A}(7,4)$ from the Lean source. Lemma~\ref{lem:three} with $k=6$ gives $\mathrm{A}(6,2)$, and Lemma~\ref{lem:diagonal} gives $R_6\le24$. Lemma~\ref{lem:local} and Theorem~\ref{thm:local} give $\mathrm{A}(7,3)$. Lemma~\ref{lem:three} with $k=7$ gives $\mathrm{A}(7,2)$, and Lemma~\ref{lem:diagonal} gives $R_7\le28$.
 \end{proof}
 
+\subsection{Eight, nine and ten colors}\label{sub:ten}
+For more than seven colors we work with anchors on both sides. This section is an outline. Every statement in it is proved in the Lean source, in the modules listed in Table~\ref{tab:ten}.
+
+For $0\le l,h\le k$ let $d=4k+6-2l-2h$ and consider the following statement.
+
+\begin{quote}
+$\mathrm{B}(k;l,h)$: There is no $D_6$-free coloring of the subsets of $[d]$ other than $\emptyset$ and $[d]$ with $k$ given colors in which $l$ of the given colors are lower anchors, $h$ of them are upper anchors, and every color that is given as both is a common anchor.
+\end{quote}
+
+As before, the given colors need not all occur, and the statement for $d$ implies the one for every larger dimension. Taking complements exchanges $l$ and $h$. An additional color that does not occur can be given as a common anchor, so $\mathrm{B}(k+1;l+1,h+1)$ implies $\mathrm{B}(k;l,h)$, in the same dimension. By steps similar to Lemmas~\ref{lem:diagonal} and~\ref{lem:three} one obtains the following reduction.
+
+\begin{proposition}\label{prop:three}
+Let $k\ge6$. If $\mathrm{B}(j;3,3)$ holds for all $j$ with $6\le j\le k$, then $R_k(D_6)\le4k$.
+\end{proposition}
+
+\emph{Eight colors.} Here $\mathrm{B}(8;4,4)$ in dimension $22$ suffices, together with the results for fewer colors and Theorem~\ref{thm:local}. If the number of common anchors is not one, chain weights and direct counts exclude such a coloring. Suppose that there is exactly one common anchor. Then three colors are only lower anchors, three are only upper anchors, and one color, say $f$, is neither. First, no set $V$ with $19$ points has one of the three colors that are only lower anchors. Otherwise this color and the common anchor have few sets of size $2$, $4$ and $6$ in $V$, and one finds ten points in $V$ on which only two lower anchors occur on sets of these sizes. This is impossible, since every pair has the color of a lower anchor, and two such colors can serve at most eight points. By symmetry, none of the three colors that are only upper anchors occurs on a set with three points. After that a weighted count along a random maximal chain as in Lemma~\ref{lem:chain} gives a contradiction. It uses two sets of weights, one for the chains whose set with $19$ points has color $f$ and one for the others.
+
+\emph{Nine colors.} In the same way this case follows from $\mathrm{B}(9;4,4)$ in dimension $26$. Chain weights, some with finite graph counts, reduce this statement to the case in which exactly one color $b$ is a common anchor and all sets with one or two points have the color of a lower anchor. Among the sets of color $b$ at most five are minimal. If we remove one point of each, at least $21$ points remain such that $b$ occurs on no nonempty subset of them. We keep only the other three lower anchors. This gives a map $f$ from the subsets of a set with $21$ points to $\{1,2,3,*\}$ with the following properties, where blocked is defined as in Section~\ref{sub:anchors}.
+\begin{enumerate}[label=\textup{(F\arabic*)}]
+\item If $t$ is blocked by $X$, then $f(X)\ne t$.
+\item If $1\le|X|\le2$, then $f(X)\ne*$.
+\item If $|X|=4$ and some color is blocked by $X$, then $f(X)\ne*$.
+\item If $|X|=6$ and two colors are blocked by $X$, then $f(X)\ne*$.
+\item For all but at most five sets $X$ with $|X|=9$, some color is not blocked by $X$.
+\end{enumerate}
+The exceptions in (F5) come from the sets with ten points that have color $b$. There are at most five of them.
+
+\begin{theorem}[no field on 21 points]\label{thm:field}
+There is no map $f$ from the subsets of a set with $21$ elements to $\{1,2,3,*\}$ that satisfies \textup{(F1)} to \textup{(F5)}.
+\end{theorem}
+
+The proof in the Lean source has four steps. One of the three colors, say $1$, has at least $19$ of the $36$ pairs on every nine-set that is not an exception. First, no five points have all ten pairs in the same color. Next, on a five-set with at least six pairs of one of the other two colors, the remaining two colors have few pairs. With this, two finite searches improve the number $19$ to $21$. Finally, the lower bounds for the number of pairs of color $1$ are carried from nine points up to $21$ points by averaging over the deletion of a point. They force a point with so many neighbors in color $1$ that five points as in the first step appear.
+
+\emph{Ten colors.} By Proposition~\ref{prop:three} it remains to prove $\mathrm{B}(10;3,3)$, and this follows from $\mathrm{B}(9;3,3)$, smaller cases, the local exclusion and $\mathrm{B}(10;4,3)$. Taking complements, consider $\mathrm{B}(10;3,4)$ in dimension $32$. We call the three lower anchors old and all other colors new.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item All singletons have old colors. Otherwise the color of a singleton would be a fourth lower anchor above it, in dimension $31$. Four lower and four upper anchors among ten colors are excluded in this dimension, which is one more than in $\mathrm{B}(10;4,4)$.
+\item If all three old colors are common anchors, each of them has at most five singletons. But there are $32>15$.
+\item Let $R$ be a set with two or three points and a new color. Above $R$ there are four lower anchors, the old ones and the color of $R$. We say that a color is \emph{lost} at $X$ if it is not an upper anchor and occurs on no proper subset of $[32]$ that contains $X$. If $X$ contains $R$, has $6$, $8$ or $10$ points, and one, two or three of the four colors are lost at $X$, respectively, then $X$ has one of the remaining colors. If $X$ contains $R$ and has at most $13$ points, then not all four are lost at $X$.
+\item Eleven singletons of the same color contain no pair with a new color. If one or two old colors are common anchors, then at least eleven singletons share an old color that is not common, and this leads to a contradiction.
+\item If there is no common anchor, then again at least eleven singletons have the same color. All triples within such a set also have old colors. By a count with $675$ weighted patterns no new pair meets the set, and finally no pair has a new color at all.
+\item With old colors on all singletons and pairs, the three old colors satisfy the rules of a local exclusion as in Theorem~\ref{thm:local}, a contradiction.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Dimension & Lean module\\
+\midrule
+Proposition~\ref{prop:three} & $4k$ & \texttt{Qfaelle}\\
+$\mathrm{B}(8;4,4)$, one common anchor & $22$ & \texttt{ZNAcht}\\
+$\mathrm{B}(8;4,4)$, other cases & $22$ & \texttt{Acht}, \texttt{Acht3}, \texttt{Zwei8f}\\
+$R_8(D_6)\le32$ & $32$ & \texttt{ZNAcht}\\
+Theorem~\ref{thm:field} & $21$ points & \texttt{L21Ende}\\
+$\mathrm{B}(9;4,4)$ & $26$ & \texttt{Z10Basis}\\
+$\mathrm{B}(9;3,3)$ & $30$ & \texttt{ZNNeun}\\
+$R_9(D_6)\le36$ & $36$ & \texttt{L21Ende}\\
+$\mathrm{B}(10;4,3)$, three, two or one common anchors & $32$ & \texttt{Z10DreiOben}, \texttt{Z10EinsZwei}\\
+$\mathrm{B}(10;4,3)$, no common anchor & $32$ & \texttt{Z10Null}\\
+$R_{10}(D_6)\le40$ & $40$ & \texttt{Z10Ende}\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\caption{The parts of the proof of Theorem~\ref{thm:seven} for eight, nine and ten colors in the Lean source, in the folder \texttt{TenColors}.}
+\label{tab:ten}
+\end{table}
+
+The lower bound $4k$ was shown in the proof of Theorem~\ref{thm:main}. This completes the outline of the proof of Theorem~\ref{thm:seven}.
+
+\section{An explicit constant}\label{sec:explicit}
+
+In this section we outline the proof of Theorem~\ref{thm:explicit}. For the estimates and the numerical part the Lean source is the proof. The numbers below are those of the Lean source. Put $B=999\,430$.
+
+\subsection{A smallest violation}
+In this section a coloring comes with a list of $p$ given colors, which contains every color that occurs, and $a$ of the given colors are designated as anchors. We require that no designated color contains a fork, but there may be further colors without a fork. Suppose that there is a $D_6$-free coloring of some $\B_d$ with
+\begin{equation}\label{eq:violation}
+  4p+B\le d+2a .
+\end{equation}
+If Theorem~\ref{thm:explicit} fails for $k$, then such a coloring exists with $d=4k+B$, $p=k$ and $a=0$. We fix one with the smallest possible $d$. For $S\subseteq[d]$ let $h(S)$ be the number of designated anchors that occur on no set containing $S$, and let $g(S)$ be the number of the other colors that occur on some subset of $S$.
+
+\begin{lemma}\label{lem:loss}
+$2(h(S)+g(S))<|S|$ for every nonempty $S\subseteq[d]$.
+\end{lemma}
+
+\begin{proof}
+Restrict the coloring to the sets containing $S$. This is a $D_6$-free coloring in dimension $d-|S|$. The $h(S)$ designated anchors that do not occur there can be taken off the list, which leaves $p-h(S)$ colors. A color counted by $g(S)$ contains no fork there, since otherwise a subset of $S$ in this color would complete a $D_6$. So we can designate $a-h(S)+g(S)$ anchors. As $d$ was smallest, \eqref{eq:violation} fails for the new coloring, that is,
+\[
+  4(p-h(S))+B>d-|S|+2(a-h(S)+g(S)).
+\]
+Together with $4p+B\le d+2a$ this gives $|S|>2(h(S)+g(S))$.
+\end{proof}
+
+In particular, $h(S)=g(S)=0$ if $1\le|S|\le2$, so all singletons and pairs have the color of a designated anchor. If $h(S)$ has the largest value that the lemma allows, then $g(S)=0$, and $S$ itself has the color of a designated anchor. We say that such a set is \emph{saturated}. Finally, if a designated anchor occurs on a set containing $S$, then at most five pairwise incomparable subsets of $S$ have this color, because six would form a fork with that set.
+
+\begin{lemma}\label{lem:dimension}
+$d\ge4\,997\,078$.
+\end{lemma}
+
+\begin{proof}[Outline of proof]
+There are weights in $[0,1]$ for the ranks $0,\dots,d$ with sum at least $d-18$ such that, on a uniformly random maximal chain, the expected total weight of the sets of one color is at most $5$ for every color and at most $\frac{21}{20}$ for a designated anchor. This is proved as in Lemma~\ref{lem:chain}. Every set on the chain has a color, so $d-18\le5(p-a)+\frac{21}{20}a$. We multiply by $4$ and insert $4p\le d+2a-B$. This gives $5B+\frac{29}5a\le d+72$, and hence $d\ge5B-72=4\,997\,078$.
+\end{proof}
+
+\subsection{A set with few incomparable sets}
+For $X\subseteq[d]$ let $m(X)$ be the sum, over the designated anchors that occur on some set containing $X$, of the largest number of pairwise incomparable subsets of $X$ of this color with at least two points. Each summand is at most $5$. We call $U\subseteq[d]$ \emph{$q$-poor} if $m(X)\le q|X|$ for every $X\subseteq U$ with $|X|\ge18$. As long as a set is not $q$-poor, we can remove a subset $X$ that violates this inequality. The removed sets are disjoint, and a count of their contributions to $m$ limits their total size. The result is that at least one of the following two sets exists:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item a $65$-poor set with at least $35\,000\,000$ points,
+\item a $32$-poor set with at least $4\,997\,078$ points.
+\end{enumerate}
+It remains to show that neither exists.
+
+\subsection{Stars}
+From now on let $U$ be the set in (i) or (ii). The pairs in $U$ form a complete graph whose edges are colored with designated anchors, and we speak of degrees in one color. A \emph{star} in color $s$ consists of a center $x$ and leaves $y\ne x$ such that all pairs $\{x,y\}$ have color $s$. If three stars in $U$ with different colors and different centers have the same leaves, then many sets of the leaves are saturated, and too many incomparable sets are needed to serve them. In this way one proves the following upper bounds.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & case (i) & case (ii)\\
+\midrule
+common leaves of three stars with different colors and centers & $18$ & $16$\\
+common leaves of two stars with different colors and centers & $119\,999$ & $75\,999$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The same method shows that in case (i) no $22$ points have all their pairs in one color. In case (ii) there are no $21$ points such that all pairs that contain at least one of $18$ fixed points among them have the same color.
+
+\subsection{The largest degree}
+Let $m$ be the largest degree of a point of $U$ in one color, say red, and let $W$ be the set of the $m$ red neighbors of such a point. We bound $m$ from both sides and exclude the values in between.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item The bound for three stars limits how many pairs can belong to colors of large degree. After removing few pairs, all degrees are small, and poorness limits the number of the remaining pairs. If $m$ were too small, these numbers would add up to fewer than all pairs of $U$. This gives $m\ge6\,082\,102$ in case (i) and $m\ge722\,143$ in case (ii).
+\item If $m$ is too large, we choose a point in $W$ with many red neighbors in $W$, then a point with many red neighbors among these, and so on. The bound for two stars controls the other colors in each step. This produces the red configuration that was excluded above. Hence $m<16\,278\,678$ in case (i) and $m<4\,112\,550$ in case (ii).
+\item For the remaining values of $m$ consider the pairs between $W$ and $U\setminus W$. Every point of $W$ has at most $m$ red neighbors in $U$, so most of these pairs are not red. As in step 1, the bounds for two and three stars limit the number of pairs that are not red. The two estimates contradict each other.
+\end{enumerate}
+So neither (i) nor (ii) is possible, and Theorem~\ref{thm:explicit} follows. The finite comparisons in these steps are evaluated by the Lean kernel with exact rational numbers, over ranges of values of $m$. Some of them are tight. In step 3 the closest ones leave a relative margin below $10^{-6}$. This is one reason why we rely on the formal proof here and do not print the tables.
+
+
 \section{Formal verification}\label{sec:lean}
 
-Theorems~\ref{thm:large}, \ref{thm:main} and~\ref{thm:seven} and the limits have been verified in Lean~4 (version 4.37.1) with Mathlib (version 4.37.1). The formal statements use the following poset and otherwise only notions from Mathlib. A copy is an order embedding (\(\hookrightarrow\)\texttt{o}) into \texttt{Finset (Fin n)}, ordered by inclusion.
+Theorems~\ref{thm:large}, \ref{thm:main}, \ref{thm:seven} and~\ref{thm:explicit} and the limits have been verified in Lean~4 (version 4.37.1) with Mathlib (version 4.37.1). The formal statements use the following poset and otherwise only notions from Mathlib. A copy is an order embedding (\(\hookrightarrow\)\texttt{o}) into \texttt{Finset (Fin n)}, ordered by inclusion.
 {\small
 \begin{alltt}
 inductive D (j : \(\mathbb{N}\)) where
@@ -786,20 +934,31 @@ theorem hauptsatz : \(\exists\) B : \(\mathbb{N}\), \(\forall\) k : \(\mathbb{N}
 \noindent The theorem \texttt{grenzwert} states that both quotients tend to $4$. Theorem~\ref{thm:seven} is the following statement.
 {\small
 \begin{alltt}
-theorem exact_values (k : \(\mathbb{N}\)) (_ : 1 \(\le\) k) (le : k \(\le\) 7) :
+theorem exact_values (k : \(\mathbb{N}\)) (_ : 1 \(\le\) k) (le : k \(\le\) 10) :
     IsLeast \{n | \(\forall\) c : Finset (Fin n) \(\to\) Fin k,
       \(\exists\) f : D 5 \(\hookrightarrow\)o Finset (Fin n), \(\exists\) t, \(\forall\) x, c (f x) = t\} (4 * k) \(\land\)
     IsLeast \{n | \(\forall\) c : Finset (Fin n) \(\to\) Fin k,
       \(\exists\) f : D 6 \(\hookrightarrow\)o Finset (Fin n), \(\exists\) t, \(\forall\) x, c (f x) = t\} (4 * k)
 \end{alltt}
 }
+\noindent Theorem~\ref{thm:explicit}, together with the lower bound, is the following statement.
+{\small
+\begin{alltt}
+theorem explicit_bound (k : \(\mathbb{N}\)) (one : 1 \(\le\) k) : \(\exists\) a b : \(\mathbb{N}\),
+    IsLeast \{n | \(\forall\) c : Finset (Fin n) \(\to\) Fin k,
+      \(\exists\) f : D 5 \(\hookrightarrow\)o Finset (Fin n), \(\exists\) t, \(\forall\) x, c (f x) = t\} a \(\land\)
+    IsLeast \{n | \(\forall\) c : Finset (Fin n) \(\to\) Fin k,
+      \(\exists\) f : D 6 \(\hookrightarrow\)o Finset (Fin n), \(\exists\) t, \(\forall\) x, c (f x) = t\} b \(\land\)
+    4 * k \(\le\) a \(\land\) a \(\le\) b \(\land\) b \(\le\) 4 * k + 999430
+\end{alltt}
+}
 \noindent The proofs use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In particular, no computation is trusted to compiled code. All searches are evaluated by the Lean kernel. The files with search trees and tables were written by programs, but how they were found plays no role for their correctness.
 
 The proof of Theorem~\ref{thm:main} consists of ten files with about 2300 lines. It follows the argument in the text, with small differences. Probabilities are replaced by sums over all permutations of $[r]$, the constants are different, and the version of Ramsey's theorem for $s$-sets that we need is proved from scratch. Lean asserts only that a constant exists. It does not check the values of $t$, $J$, $V$ and $r_0$ in Section~\ref{sec:replace} or the numbers $25$ and $33$ in Section~\ref{sec:homogeneous}. The proof of Theorem~\ref{thm:large} from the bound~\eqref{eq:descent} consists of 26 further files with about 2400 lines. It has the same structure as Section~\ref{sec:large}, but some details differ. In particular, Lemma~\ref{lem:stepone} is proved with a finite search tree for rows with $12$ points, the constant $Q$ is larger by one, and Lean asserts only that $K$ exists.
 
-The proof of Theorem~\ref{thm:seven} consists of 93 further files with about 47\,000 lines, most of them generated trees and tables.
+The proof of Theorem~\ref{thm:seven} for at most seven colors consists of 94 further files with about 47\,000 lines, most of them generated trees and tables. The steps for eight, nine and ten colors add 302 files with about 30\,000 lines, and the proof of Theorem~\ref{thm:explicit} 355 files with about 29\,000 lines. Both contain generated tables as well. The proof of Theorem~\ref{thm:explicit} also uses some of the files for Theorems~\ref{thm:main} and~\ref{thm:seven}.
 
-Table~\ref{tab:trust} summarizes what supports each statement. Once the compiled Mathlib files are in place, a clean build took under five minutes on a six-core desktop computer, and the independent replay with \texttt{leanchecker} about 15 minutes. The Lean source, the search programs and the script for the examples are archived at \url{https://doi.org/10.5281/zenodo.25657585}, which leads to the latest version.
+Table~\ref{tab:trust} summarizes what supports each statement. Once the compiled Mathlib files are in place, a clean build with three parallel jobs took about 18 minutes on a six-core desktop computer and used up to 6.5~GB of memory, and the independent replay with \texttt{leanchecker} about 36 minutes. The Lean source, the search programs for at most seven colors and the script for the examples are archived at \url{https://doi.org/10.5281/zenodo.25657585}, which leads to the latest version.
 
 \begin{table}[ht]
 \centering\small
@@ -810,9 +969,12 @@ Statement & Proof in the text & Lean\\
 Theorem~\ref{thm:large} & complete & yes, $K$ not explicit\\
 Theorem~\ref{thm:main} & complete & yes, $C$ not explicit\\
 Theorem~\ref{thm:seven}, lower bound & complete & yes\\
-Theorem~\ref{thm:seven}, upper bound & Lemmas~\ref{lem:three}, \ref{lem:local}, \ref{lem:chain} & yes\\
+Theorem~\ref{thm:seven}, upper bound for $k\le7$ & Lemmas~\ref{lem:three}, \ref{lem:local}, \ref{lem:chain} & yes\\
 Lemma~\ref{lem:diagonal} & sketch & yes\\
 Theorem~\ref{thm:local} & outline & yes\\
+Theorem~\ref{thm:seven}, upper bound for $8\le k\le10$ & outline & yes\\
+Theorem~\ref{thm:field} & outline & yes\\
+Theorem~\ref{thm:explicit} & Lemma~\ref{lem:loss}, outline of the rest & yes\\
 \bottomrule
 \end{tabular}
 
@@ -823,7 +985,7 @@ Theorem~\ref{thm:local} & outline & yes\\
 
 \section*{Research system}
 
-The results were obtained with a research system that the author developed for this project, with AI agents writing much of its code. It keeps a register of all statements with their status and evidence, and a list of failed approaches. Before a new task starts, it compares the task with everything already done, to avoid repeated work. It then runs several agents in separate copies of the project. A result is marked as checked only after it has been confirmed by Lean, by a second program or by a reader, usually another AI agent, who does not know how it was found. Search programs written for this project produced the generated Lean files used for Theorem~\ref{thm:seven}. They are archived together with the Lean source.
+The results were obtained with a research system that the author developed for this project, with AI agents writing much of its code. It keeps a register of all statements with their status and evidence, and a list of failed approaches. Before a new task starts, it compares the task with everything already done, to avoid repeated work. It then runs several agents in separate copies of the project. A result is marked as checked only after it has been confirmed by Lean, by a second program or by a reader, usually another AI agent, who does not know how it was found. Search programs written for this project produced the generated Lean files. Those for at most seven colors are archived together with the Lean source. Lean checks the generated files itself, so the correctness does not depend on any of these programs.
 
 \section*{Use of AI}
 
@@ -831,7 +993,7 @@ This work was done with extensive use of AI systems. Agents based on OpenAI Code
 
 \section*{Versions}
 
-The first version of this article, of 26 December 2026, contained Theorems~\ref{thm:main} and~\ref{thm:seven}. This version adds Theorem~\ref{thm:large} with its proof in Section~\ref{sec:large}.
+The first version of this article, of 26 December 2026, contained Theorem~\ref{thm:main} and the case $k\le7$ of Theorem~\ref{thm:seven}. The second version, of the same day, added Theorem~\ref{thm:large} with its proof in Section~\ref{sec:large}. This third version extends Theorem~\ref{thm:seven} from seven to ten colors (Section~\ref{sub:ten}) and adds Theorem~\ref{thm:explicit} (Section~\ref{sec:explicit}). The proofs of the earlier results are unchanged.
 
 \section*{License}
 

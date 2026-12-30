@@ -6,8 +6,9 @@ import FixedGap.Main
 import SevenColors.DrittBaum
 import SevenColors.DrittSchluss
 import SevenColors.Formel
+import TenColors.Z10Ende
 
-/-! The exact values for at most seven colors, stated with the same poset `D j` and the same
+/-! The exact values for at most ten colors, stated with the same poset `D j` and the same
 notion of a monochromatic induced copy as the main theorem in `FixedGap/Main.lean`. -/
 
 namespace ExactValues
@@ -30,21 +31,15 @@ theorem forces_iff (j n k : ℕ) (hj : 1 ≤ j) :
 /-- No coloring of the sets of 24 points obeys the local rules. -/
 theorem local_exclusion : LokalB 24 := Dritt.lokalB_24_von Elfer.nicht_elf
 
-theorem seven_or_fewer (k : ℕ) (le : k ≤ 7) :
-    IsLeast (dimensionen k 5) (4 * k) ∧ IsLeast (dimensionen k 6) (4 * k) := by
-  rcases (by omega : k ≤ 6 ∨ k = 7) with a | rfl
-  · exact bis_sechs k a
-  · exact sieben_bedingt (lokalB_25.mp (local_exclusion.mono (by omega))).lokal25
-
-/-- **Rₖ(D₅) = Rₖ(D₆) = 4k for 1 ≤ k ≤ 7.** -/
-theorem exact_values (k : ℕ) (_ : 1 ≤ k) (le : k ≤ 7) :
+/-- **Rₖ(D₅) = Rₖ(D₆) = 4k for 1 ≤ k ≤ 10.** -/
+theorem exact_values (k : ℕ) (_ : 1 ≤ k) (le : k ≤ 10) :
     IsLeast {n | ∀ c : Finset (Fin n) → Fin k,
       ∃ f : Gutachten.D 5 ↪o Finset (Fin n), ∃ t, ∀ x, c (f x) = t} (4 * k) ∧
     IsLeast {n | ∀ c : Finset (Fin n) → Fin k,
       ∃ f : Gutachten.D 6 ↪o Finset (Fin n), ∃ t, ∀ x, c (f x) = t} (4 * k) := by
   have eq (j : ℕ) (hj : 1 ≤ j) : {n | Gutachten.Erzwingt j n k} = dimensionen k j :=
     Set.ext fun n => forces_iff j n k hj
-  have h := seven_or_fewer k le
+  have h := ZN.bis_zehn k le
   rw [← eq 5 (by omega), ← eq 6 (by omega)] at h
   exact h
 
