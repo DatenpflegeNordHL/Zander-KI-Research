@@ -23,7 +23,7 @@ The number K is enormous, and we do not compute it. The fourth theorem gives an 
 
 For the finite parts of Theorem 1.3, for its cases k = 8, 9, 10 and for Theorem 1.4 the Lean source is the proof. For K in Theorem 1.1 and C in Theorem 1.2, Lean shows only that such numbers exist.
 
-For D₅ and k ≤ 7 the values were announced earlier in [leyu2008/five-diamond-ramsey](https://github.com/leyu2008/five-diamond-ramsey). We have not checked that project.
+For D₅ and k ≤ 7 the values were announced earlier in [leyu2008/five-diamond-ramsey](https://github.com/leyu2008/five-diamond-ramsey). For two colors, R₂(D₅) = R₂(D₆) = 8 was announced earlier in [octopus-sios/math-killer](https://github.com/octopus-sios/math-killer). Versions 1.0.0 and 1.1.0 of the article did not mention this for D₆. We have not checked these projects.
 
 ## Contents
 
@@ -34,7 +34,7 @@ For D₅ and k ≤ 7 the values were announced earlier in [leyu2008/five-diamond
 
 ## Methods and tools
 
-- **Checking.** All proofs were written in Lean 4 with Mathlib and are checked by Lean's kernel. `leanchecker` replayed them independently of the build.
+- **Checking.** All four theorems were proved in Lean 4 with Mathlib, and Lean's kernel checks these proofs. `leanchecker` replayed them independently of the build.
 - **Searching.** Our own programs in C++ and Python searched the case distinctions on nine, ten and eleven points and wrote them as Lean files. Linear programs solved with HiGHS gave the weights for part of the nine-point case. Further programs of this kind produced the tables and search trees for eight to ten colors and for the explicit bound.
 - **AI agents.** Some agents looked for proofs and others, without knowledge of that work, tried to find errors in them.
 
@@ -53,7 +53,7 @@ The correctness of the four theorems rests only on Lean and on the statements be
 ## Versions
 
 - 1.2.0 extends Theorem 1.3 from seven to ten colors (Section 8.4 of the article, `lean/TenColors/`) and adds Theorem 1.4 (Section 9, `lean/ExplicitBound/`). The section on formal verification is now Section 10.
-- 1.1.0 adds Theorem 1.1 with its proof (Section 7 of the article, `lean/LargeK/` and `lean/LargeValues.lean`) and a description of the research system. Theorems 1.2 and 1.3 were already in version 1.0.0, where they were numbered 1.1 and 1.2.
+- 1.1.0 adds Theorem 1.1 with its proof (Section 7 of the article, `lean/LargeK/` and `lean/LargeValues.lean`) and a description of the research system. Theorem 1.2 and the case k ≤ 7 of Theorem 1.3 were already in version 1.0.0, where they were numbered 1.1 and 1.2.
 - 1.0.0 is the first version, [doi:10.5281/zenodo.25657586](https://doi.org/10.5281/zenodo.25657586).
 
 ## Citation

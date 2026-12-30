@@ -63,7 +63,7 @@
 | `DrittFuenf.lean` | At most five pairs of a minority colour on five points |
 | `DrittStern.lean` | The star bound around points of degree at least four |
 | `DrittGraph.lean` | Graph lemmas for independence number at most eight |
-| `DrittPunkte.lean` | Such a graph has at most `3s` points, where `s` is the independence number |
+| `DrittPunkte.lean` | A graph that satisfies the conditions `Lok` of `DrittLokal` and has independence number `s ≤ 8` has at most `3s` points |
 | `DrittGleich.lean` | With exactly `3s` points, triangles are forced |
 | `DrittDreieck.lean` | With exactly `3s` points, the graph splits into triangles |
 | `DrittKopf.lean` | Checker for the search on eleven points |
@@ -77,7 +77,7 @@
 
 # Modules in `TenColors`
 
-A star stands for the rest of the file name. In the comments and below, B(k;l,h) is the statement of Section 8.4 of the article: there is no coloring of the subsets of a set with d = 4k + 6 − 2l − 2h points, other than the empty and the full set, with k colors, l lower and h upper anchors. Lean calls it `Aus k d l h s`, where `s` is the number of common anchors. Some files also contain statements under the hypothesis `Lokal17`, a statement about 17 points that is not proved in this package. The final theorems do not use it.
+A star stands for the rest of the file name. In the comments and below, B(k;l,h) is the statement of Section 8.4 of the article: there is no D₆-free coloring of the subsets of a set with d = 4k + 6 − 2l − 2h points, other than the empty and the full set, with k given colors, of which l are lower and h upper anchors and those given as both are common anchors. In Lean this is `∀ s, Aus k d l h s`, where `s` is the number of common anchors. Some files also contain statements under the hypothesis `Lokal17`, a statement about 17 points that is not proved in this package. The final theorems do not use it.
 
 | Files | Content |
 |---|---|

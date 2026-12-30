@@ -62,7 +62,7 @@ In `LargeK/`, each group of files corresponds to a part of Section 7:
 | Files | Content | Section |
 |---|---|---|
 | `Setup` | states, prices, the theorem for large k as a statement | 7.1 |
-| `Spacing`, `OldColors` | hits of one color in a row, charging the first two positions | 7.2 |
+| `Spacing`, `OldColors` | hits of one color in a row, charging the first two positions | 7.2 to 7.5 |
 | `SearchTree`, `Levels`, `Ledger`, `Account`, `StepFirst` | the step at price 5/2, by a finite search tree for twelve points | 7.3 |
 | `LastRow`, `Crossing`, `Path`, `Exchange`, `Cut`, `Triples`, `Balance`, `FreshCuts`, `Total`, `StepSecond` | the step at price 2 with a prescribed point; `LastRow` also contains the proof for the last row | 7.4, 7.5 |
 | `Positions`, `Comparisons`, `Selection` | choosing rows with Ramsey's theorem | 7.6 |

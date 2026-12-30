@@ -92,7 +92,7 @@ In particular, $R_k(D_5)/k$ and $R_k(D_6)/k$ tend to $4$ as $k\to\infty$. For sm
 $R_k(D_5)=R_k(D_6)=4k$ for $1\le k\le10$.
 \end{theorem}
 
-For $D_5$ and $k\le7$ these values were announced earlier in the public project~\cite{Leyu}. For $D_5$ and $8\le k\le10$, and for $D_6$, we know of no earlier claim.
+For $D_5$ and $k\le7$ these values were announced earlier in the public project~\cite{Leyu}. For two colors, the project~\cite{Octopus} announced $R_2(D_j)$ for all $j\ge2$, and in particular $R_2(D_5)=R_2(D_6)=8$. For $D_5$ with $8\le k\le10$ and for $D_6$ with $3\le k\le10$ we know of no earlier claim.
 
 The proof of Theorem~\ref{thm:main} gives no usable value of $C$. By a different and much longer argument we obtain an explicit one.
 
@@ -116,6 +116,7 @@ $R_k(D_5)\le\lfloor53k/12\rfloor$ & all $k$ & \cite{Octopus} & public repository
 $R_k(D_5)\le\min\{\lfloor4.3k\rfloor,\lceil4.196735k\rceil\}$ & all $k$ & \cite{Leyu} & public repository\\
 $R_k(D_5)=4k$ & $k\le7$ & \cite{Leyu} & public repository\\
 $R_8(D_5)\le33$ & $k=8$ & \cite{Leyu} & public repository\\
+$R_k(D_5)=R_k(D_6)=4k$ & $k=2$ & \cite{Octopus} & public repository\\
 \midrule
 $R_k(D_5)=R_k(D_6)=4k$ & $k\ge K$ & Theorem~\ref{thm:large} & proof in the text, Lean\\
 $R_k(D_5)\le R_k(D_6)\le4k+C$ & all $k$ & Theorem~\ref{thm:main} & proof in the text, Lean\\
@@ -229,7 +230,7 @@ Let $k=2$ and color $X\in\B_7$ with $0$ if $|X|\le3$ and with $1$ if $|X|\ge4$, 
 \label{fig:block}
 \end{figure}
 
-In the same way, coloring $\B_{4k-1}$ in blocks of four levels gives cost $2k-1$ and dimension $2(2k-1)+1$. Every $4$-set has loss $2$ when $k\ge2$, so each step of the descent removes one block. Corollary~\ref{cor:balance} below says that no $D_6$-free coloring exceeds this balance by more than a constant.
+In the same way, coloring $\B_{4k-1}$ in blocks of four levels gives cost $2k-1$ and dimension $2(2k-1)+1$. Every $4$-set has loss $2$ when $k\ge2$, so passing to $c_A$ for a $4$-set $A$ removes one block. Corollary~\ref{cor:balance} below says that no $D_6$-free coloring exceeds this balance by more than a constant.
 
 \begin{proposition}\label{prop:bounded}
 There is a constant $B$ such that every extremal coloring, with any number of colors, has dimension less than $B$.
@@ -463,7 +464,7 @@ Let $m=2048$ and let $u_0,\dots,u_m$ be the word of the row. We take $X'=X\cup T
 \end{equation}
 where $\delta'=1$ if $u_t\in O'$ and $\delta'=0$ otherwise. We may restrict the sum to colors with a hit before the cut.
 
-\emph{Old colors and the first two positions.} Since $t\ge7$, we have $\binom ti\ge6$ for $1\le i\le t-1$. So an old color with a hit before the cut is removed unless its only such hit is at position $0$, in which case its balance is $-1$. By Lemma~\ref{lem:spacing}(d) a removed old color has at most two hits at positions $\ge2$. Hence every old color has balance at least $\frac12$, except that each hit at position $0$ or $1$ may reduce this by one, and an old color whose only hit before the cut is at $0$ has balance $-1$. We claim that the colors $u_0$ and $u_1$ together with $2\delta$ contribute at least $0$ to~\eqref{eq:balance}, provided that new colors whose first hit is at $0$ or $1$ have balance at least $0$, which is shown below. If $u_0$ is old, then $2\delta=2$ makes up for the hits at $0$ and $1$. If $u_0$ and $u_1$ are both new, the claim is clear. Let $u_0$ be new and $u_1$ be old. Then $u_1$ has balance at least $\frac52-3=-\frac12$. The color $u_0$ has no hit at position $1$, so by Lemma~\ref{lem:spacing}(c) it has at most three hits. If it has only one hit before the cut, it becomes old and has balance $\frac32-1=\frac12$. Otherwise it has a second hit $r<t$ with $\binom tr\ge6$, so it is removed and has balance at least $4-3=1$. This proves the claim.
+\emph{Old colors and the first two positions.} Since $t\ge7$, we have $\binom ti\ge6$ for $1\le i\le t-1$. So an old color with a hit before the cut is removed unless its only such hit is at position $0$, in which case its balance is $-1$. By Lemma~\ref{lem:spacing}(d) a removed old color has at most two hits at positions $\ge2$. Hence every old color with a hit before the cut has balance at least $\frac12$, except that each hit at position $0$ or $1$ may reduce this by one, and an old color whose only hit before the cut is at $0$ has balance $-1$. We claim that the colors $u_0$ and $u_1$ together with $2\delta$ contribute at least $0$ to~\eqref{eq:balance}, provided that new colors whose first hit is at $0$ or $1$ have balance at least $0$, which is shown below. If $u_0$ is old, then $2\delta=2$ makes up for the hits at $0$ and $1$. If $u_0$ and $u_1$ are both new, the claim is clear. Let $u_0$ be new and $u_1$ be old. Then $u_1$ has balance at least $\frac52-3=-\frac12$. The color $u_0$ has no hit at position $1$, so by Lemma~\ref{lem:spacing}(c) it has at most three hits. If it has only one hit before the cut, it becomes old and has balance $\frac32-1=\frac12$. Otherwise it has a second hit $r<t$ with $\binom tr\ge6$, so it is removed and has balance at least $4-3=1$. This proves the claim.
 
 \emph{Colors with an early first hit.} Consider a new color whose first hit is $i\le t-6$. If it has another hit $r<t$, then $\binom{t-i}{r-i}\ge6$, so it is removed, and its balance is at least $0$, and at least $1$ if it has at most three hits before the cut. If it has no other hit before the cut, its balance is $\frac12$. Since $t\ge7$, this applies to all new colors whose first hit is at $0$ or $1$. We call a color \emph{useful} for the cut $t$ if it is different from $u_0$ and $u_1$, its first hit is at most $t-6$, and it has at most three hits before the cut. We have shown that useful colors, new or old, have balance at least $\frac12$. Apart from $u_0$ and $u_1$, all remaining colors with a hit before the cut and negative balance are new and have their first hit among the last five positions $t-5,\dots,t-1$. Together they have at most five hits before the cut, so the sum of their balances is at least $-5$. Altogether the left-hand side of~\eqref{eq:balance} is at least
 \begin{equation}\label{eq:useful}
@@ -639,7 +640,7 @@ Let $k\in\{6,7\}$. If $\mathrm{A}(k,2)$ and $\mathrm{A}(k-1,2)$ hold and $R_j\le
 \end{lemma}
 
 \begin{proof}[Sketch of proof]
-Suppose that there is a $D_6$-free coloring of $\B_{4k}$ with $k$ colors, and call the color of $\emptyset$ red. If a singleton $\{x\}$ had another color, then red and this color would be two anchors on the sets that properly contain $\{x\}$, in dimension $4k-1$. This contradicts $\mathrm{A}(k,2)$. So all singletons are red. Next, let $W$ be a $5$-set such that two different colors other than red occur on subsets of $W$. A proper superset of $W$ contains six red singletons, so it is not red, since otherwise there would be a red $D_6$ with minimum $\emptyset$. Hence only $k-1$ colors occur above $W$, two of them are anchors there, and the dimension is $4k-5$. This contradicts $\mathrm{A}(k-1,2)$. So the subsets of a $5$-set have at most one color besides red, and by symmetry the same holds for complements. From here a case distinction and a count of pairs, triples and $5$-sets lead to a contradiction. The details are in the Lean source.
+Suppose that there is a $D_6$-free coloring of $\B_{4k}$ with $k$ colors, and call the color of $\emptyset$ red. If a singleton $\{x\}$ had another color, then red and this color would be two anchors on the sets that properly contain $\{x\}$, in dimension $4k-1$. This contradicts $\mathrm{A}(k,2)$. So all singletons are red. Next, let $W$ be a $5$-set such that two different colors other than red occur on subsets of $W$. A proper superset of $W$ contains six red singletons, so it is not red, since otherwise there would be a red $D_6$ with minimum $\emptyset$. Hence only $k-1$ colors occur above $W$, two of them are anchors there, and the dimension is $4k-5$. This contradicts $\mathrm{A}(k-1,2)$. So the subsets of a $5$-set have at most one color besides red, and by symmetry the same holds for complements, with the color of $[4k]$ in place of red. From here a case distinction and a count of pairs, triples and $5$-sets lead to a contradiction. The details are in the Lean source.
 \end{proof}
 
 \begin{lemma}\label{lem:three}
@@ -649,7 +650,7 @@ Let $k\in\{6,7\}$. If $\mathrm{A}(k,3)$ and $\mathrm{A}(k-1,2)$ hold and $R_{k-2
 \begin{proof}
 Suppose that there is a coloring as in $\mathrm{A}(k,2)$ with $n=4k-1$.
 
-\emph{Every singleton and every pair has one of the two anchor colors.} Otherwise there is a nonempty set $X$ with at most two elements whose color is not an anchor. Above $X$ this color is a third anchor, and the dimension is at least $4k-3$. This contradicts $\mathrm{A}(k,3)$.
+\emph{Every singleton and every pair has one of the two anchor colors.} Otherwise there is a nonempty set $X$ with at most two elements whose color is not one of the two given anchors. Above $X$ this color is a third anchor, and the dimension is at least $4k-3$. This contradicts $\mathrm{A}(k,3)$.
 
 \emph{There is a majority color.} Let $S$ be a $7$-set. The sets containing $S$ form a lattice of dimension $4(k-2)$. Since $R_{k-2}\le4(k-2)$, at least one anchor $m$ occurs on it. As $m$ contains no fork, at most five pairs and at most five $4$-sets in $S$ have color $m$. The other anchor therefore has at least $16$ of the $21$ pairs in $S$. Let $S'$ be a $7$-set with $|S\cap S'|=6$. At least $10$ of these $16$ pairs lie in $S'$, so the other anchor also has the majority of pairs in $S'$. Any two $7$-sets are connected by exchanging one point at a time. Hence there is one anchor $m$, the minority color, that has at most five pairs and at most five $4$-sets in every $7$-set.
 
@@ -686,8 +687,8 @@ The rules pass to subsets of the ground set. So Theorem~\ref{thm:local} and Lemm
 \item One of the three colors has at least $19$ of the $36$ pairs in every $9$-set, and each of the other two has at most $12$. This is the main case analysis on nine points.
 \item Every $10$-set contains pairs of all three colors.
 \item Let $t$ be one of the two minority colors and consider the graph of its pairs. A search on eleven points together with counting shows that at most eight points are pairwise nonadjacent.
-\item Small configurations are excluded in this graph. It follows that a set with at most $s$ pairwise nonadjacent points has at most $3s$ points for $s\le8$, and that equality forces the graph to be a disjoint union of triangles.
-\item With $24=3\cdot8$ points, both minority colors split the point set into triangles. Two triangles of each color can be found on at most nine points. These points contain at least six pairs of each minority color, and by step 1 at least $19$ pairs of the third color. So all three colors are blocked, contrary to (L5).
+\item Small configurations are excluded in this graph. It follows that a set with at most $s$ pairwise nonadjacent points has at most $3s$ points for $s\le8$, and that in the case of equality the points can be partitioned into triangles of the graph.
+\item With $24=3\cdot8$ points, the point set can be partitioned into triangles of either minority color. Two triangles of each color can be found on at most nine points. We add points until there are nine. These nine points contain at least six pairs of each minority color, and by step 1 at least $19$ pairs of the third color. So all three colors are blocked, contrary to (L5).
 \end{enumerate}
 The case analyses in steps 1 to 4 are given to Lean as explicit decision trees, which its kernel checks.
 
@@ -742,7 +743,7 @@ $\mathrm{A}(5,2)$ & $19$ & \texttt{Anker52}\\
 $\mathrm{A}(6,3)$, $\mathrm{A}(7,4)$ & $21$, $23$ & \texttt{Anker4}, \texttt{Sieben}\\
 $\mathrm{A}(6,2)$, $\mathrm{A}(7,2)$, Lemma~\ref{lem:three} & $23$, $27$ & \texttt{Zwanzig}, \texttt{Sieben}\\
 Lemma~\ref{lem:local} & $25$ & \texttt{Lokal17}, \texttt{Dreier}\\
-Lemma~\ref{lem:chain} & any & \texttt{Haupt}\\
+Lemma~\ref{lem:chain}, with rounded integers & any & \texttt{Haupt}\\
 Example~\ref{ex:weights} & $12$ & \texttt{Fuenf}\\
 Theorem~\ref{thm:local} & $24$ points & \texttt{DrittSchluss}, \texttt{DrittBaum}\\
 Lemma~\ref{lem:diagonal} & $24$, $28$ & \texttt{Diagonale}\\
@@ -759,7 +760,7 @@ The cases $k\le5$ are contained in the Lean source. They use $\mathrm{A}(j,2)$ f
 \end{proof}
 
 \subsection{Eight, nine and ten colors}\label{sub:ten}
-For more than seven colors we work with anchors on both sides. This section is an outline. Every statement in it is proved in the Lean source, in the modules listed in Table~\ref{tab:ten}.
+For more than seven colors we work with anchors on both sides. This section is an outline. The complete proofs are in the Lean source. Table~\ref{tab:ten} lists the main modules.
 
 For $0\le l,h\le k$ let $d=4k+6-2l-2h$ and consider the following statement.
 
@@ -773,7 +774,7 @@ As before, the given colors need not all occur, and the statement for $d$ implie
 Let $k\ge6$. If $\mathrm{B}(j;3,3)$ holds for all $j$ with $6\le j\le k$, then $R_k(D_6)\le4k$.
 \end{proposition}
 
-\emph{Eight colors.} Here $\mathrm{B}(8;4,4)$ in dimension $22$ suffices, together with the results for fewer colors and Theorem~\ref{thm:local}. If the number of common anchors is not one, chain weights and direct counts exclude such a coloring. Suppose that there is exactly one common anchor. Then three colors are only lower anchors, three are only upper anchors, and one color, say $f$, is neither. First, no set $V$ with $19$ points has one of the three colors that are only lower anchors. Otherwise this color and the common anchor have few sets of size $2$, $4$ and $6$ in $V$, and one finds ten points in $V$ on which only two lower anchors occur on sets of these sizes. This is impossible, since every pair has the color of a lower anchor, and two such colors can serve at most eight points. By symmetry, none of the three colors that are only upper anchors occurs on a set with three points. After that a weighted count along a random maximal chain as in Lemma~\ref{lem:chain} gives a contradiction. It uses two sets of weights, one for the chains whose set with $19$ points has color $f$ and one for the others.
+\emph{Eight colors.} Here $\mathrm{B}(8;4,4)$ in dimension $22$ suffices, together with the results for fewer colors and Theorem~\ref{thm:local}. If the number of common anchors is not one, chain weights and direct counts exclude such a coloring. Suppose that there is exactly one common anchor. Then three colors are only lower anchors, three are only upper anchors, and one color, say $f$, is neither. First, no set $V$ with $19$ points has one of the three colors that are only lower anchors. Otherwise this color and the common anchor have few sets of size $2$, $4$ and $6$ in $V$, and one finds ten points in $V$ on which at most two of the given lower anchors occur on sets of these sizes. This is impossible, since every pair has the color of a lower anchor, and two such colors can serve at most eight points. By symmetry, none of the three colors that are only upper anchors occurs on a set with three points. After that a weighted count along a random maximal chain as in Lemma~\ref{lem:chain} gives a contradiction. It uses two sets of weights, one for the chains whose set with $19$ points has color $f$ and one for the others.
 
 \emph{Nine colors.} In the same way this case follows from $\mathrm{B}(9;4,4)$ in dimension $26$. Chain weights, some with finite graph counts, reduce this statement to the case in which exactly one color $b$ is a common anchor and all sets with one or two points have the color of a lower anchor. Among the sets of color $b$ at most five are minimal. If we remove one point of each, at least $21$ points remain such that $b$ occurs on no nonempty subset of them. We keep only the other three lower anchors. This gives a map $f$ from the subsets of a set with $21$ points to $\{1,2,3,*\}$ with the following properties, where blocked is defined as in Section~\ref{sub:anchors}.
 \begin{enumerate}[label=\textup{(F\arabic*)}]
@@ -789,7 +790,7 @@ The exceptions in (F5) come from the sets with ten points that have color $b$. T
 There is no map $f$ from the subsets of a set with $21$ elements to $\{1,2,3,*\}$ that satisfies \textup{(F1)} to \textup{(F5)}.
 \end{theorem}
 
-The proof in the Lean source has four steps. One of the three colors, say $1$, has at least $19$ of the $36$ pairs on every nine-set that is not an exception. First, no five points have all ten pairs in the same color. Next, on a five-set with at least six pairs of one of the other two colors, the remaining two colors have few pairs. With this, two finite searches improve the number $19$ to $21$. Finally, the lower bounds for the number of pairs of color $1$ are carried from nine points up to $21$ points by averaging over the deletion of a point. They force a point with so many neighbors in color $1$ that five points as in the first step appear.
+The proof in the Lean source has four steps. One of the three colors, say $1$, has at least $19$ of the $36$ pairs on every nine-set that is not an exception. First, no five points have all ten pairs in the same color. Next, two finite searches improve the number $19$ to $21$. Between them one shows that on a five-set with at least six pairs of color $2$ or $3$ the other two colors have few pairs. Finally, the lower bounds for the number of pairs of color $1$ are carried from nine points up to $21$ points by averaging over the deletion of a point. They force a point with so many neighbors in color $1$ that five points as in the first step appear.
 
 \emph{Ten colors.} By Proposition~\ref{prop:three} it remains to prove $\mathrm{B}(10;3,3)$, and this follows from $\mathrm{B}(9;3,3)$, smaller cases, the local exclusion and $\mathrm{B}(10;4,3)$. Taking complements, consider $\mathrm{B}(10;3,4)$ in dimension $32$. We call the three lower anchors old and all other colors new.
 \begin{enumerate}[label=\textup{\arabic*.}]
@@ -807,6 +808,7 @@ The proof in the Lean source has four steps. One of the three colors, say $1$, h
 \toprule
 Statement & Dimension & Lean module\\
 \midrule
+Reduction to one color fewer & any & \texttt{ZNQ}\\
 Proposition~\ref{prop:three} & $4k$ & \texttt{Qfaelle}\\
 $\mathrm{B}(8;4,4)$, one common anchor & $22$ & \texttt{ZNAcht}\\
 $\mathrm{B}(8;4,4)$, other cases & $22$ & \texttt{Acht}, \texttt{Acht3}, \texttt{Zwei8f}\\
@@ -833,7 +835,7 @@ The lower bound $4k$ was shown in the proof of Theorem~\ref{thm:main}. This comp
 In this section we outline the proof of Theorem~\ref{thm:explicit}. For the estimates and the numerical part the Lean source is the proof. The numbers below are those of the Lean source. Put $B=999\,430$.
 
 \subsection{A smallest violation}
-In this section a coloring comes with a list of $p$ given colors, which contains every color that occurs, and $a$ of the given colors are designated as anchors. We require that no designated color contains a fork, but there may be further colors without a fork. Suppose that there is a $D_6$-free coloring of some $\B_d$ with
+From here on, a coloring comes with a list of $p$ given colors, which contains every color that occurs, and $a$ of the given colors are designated as anchors. We require that no designated color contains a fork, but there may be further colors without a fork. Suppose that there is a $D_6$-free coloring of some $\B_d$ with
 \begin{equation}\label{eq:violation}
   4p+B\le d+2a .
 \end{equation}
@@ -870,7 +872,7 @@ For $X\subseteq[d]$ let $m(X)$ be the sum, over the designated anchors that occu
 It remains to show that neither exists.
 
 \subsection{Stars}
-From now on let $U$ be the set in (i) or (ii). The pairs in $U$ form a complete graph whose edges are colored with designated anchors, and we speak of degrees in one color. A \emph{star} in color $s$ consists of a center $x$ and leaves $y\ne x$ such that all pairs $\{x,y\}$ have color $s$. If three stars in $U$ with different colors and different centers have the same leaves, then many sets of the leaves are saturated, and too many incomparable sets are needed to serve them. In this way one proves the following upper bounds.
+Every subset of a $q$-poor set is $q$-poor. So from now on let $U$ be a set as in (i) or (ii) with exactly $35\,000\,000$ or $4\,997\,078$ points. The pairs in $U$ form a complete graph whose edges are colored with designated anchors, and we speak of degrees in one color. A \emph{star} in color $s$ consists of a center $x$ and leaves $y\ne x$ such that all pairs $\{x,y\}$ have color $s$. Suppose that three stars in $U$ with different colors and different centers have the same leaves. Then for any five of these leaves there is a set that consists of them and some of the three centers and whose color is a fourth designated anchor. For different choices of the five leaves these sets are incomparable. If there are many common leaves, a poor set does not have room for so many incomparable sets. Two stars are treated with sets of four and six leaves and the bound for three stars. This gives the following upper bounds.
 
 \begin{center}\small
 \begin{tabular}{@{}lcc@{}}
@@ -890,7 +892,7 @@ Let $m$ be the largest degree of a point of $U$ in one color, say red, and let $
 \begin{enumerate}[label=\textup{\arabic*.}]
 \item The bound for three stars limits how many pairs can belong to colors of large degree. After removing few pairs, all degrees are small, and poorness limits the number of the remaining pairs. If $m$ were too small, these numbers would add up to fewer than all pairs of $U$. This gives $m\ge6\,082\,102$ in case (i) and $m\ge722\,143$ in case (ii).
 \item If $m$ is too large, we choose a point in $W$ with many red neighbors in $W$, then a point with many red neighbors among these, and so on. The bound for two stars controls the other colors in each step. This produces the red configuration that was excluded above. Hence $m<16\,278\,678$ in case (i) and $m<4\,112\,550$ in case (ii).
-\item For the remaining values of $m$ consider the pairs between $W$ and $U\setminus W$. Every point of $W$ has at most $m$ red neighbors in $U$, so most of these pairs are not red. As in step 1, the bounds for two and three stars limit the number of pairs that are not red. The two estimates contradict each other.
+\item For the remaining values of $m$ we count pairs. Let $n=|U|$, and let $I$ and $E$ be the numbers of pairs that are not red within $W$ and between $W$ and $U\setminus W$, respectively. Every point of $W$ has at most $m$ red neighbors in $U$. We sum over the points of $W$ and count the red pairs within $W$ twice. So at most $m^2-2\bigl(\binom m2-I\bigr)=m+2I$ pairs between $W$ and $U\setminus W$ are red, and hence $m(n-m)\le m+2I+E$. As in step 1, the bounds for two and three stars limit $I$ and $E$, and these limits contradict the inequality.
 \end{enumerate}
 So neither (i) nor (ii) is possible, and Theorem~\ref{thm:explicit} follows. The finite comparisons in these steps are evaluated by the Lean kernel with exact rational numbers, over ranges of values of $m$. Some of them are tight. In step 3 the closest ones leave a relative margin below $10^{-6}$. This is one reason why we rely on the formal proof here and do not print the tables.
 
@@ -952,7 +954,7 @@ theorem explicit_bound (k : \(\mathbb{N}\)) (one : 1 \(\le\) k) : \(\exists\) a 
     4 * k \(\le\) a \(\land\) a \(\le\) b \(\land\) b \(\le\) 4 * k + 999430
 \end{alltt}
 }
-\noindent The proofs use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In particular, no computation is trusted to compiled code. All searches are evaluated by the Lean kernel. The files with search trees and tables were written by programs, but how they were found plays no role for their correctness.
+\noindent The proofs use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In particular, no computation is trusted to compiled code. The certificates found by searches are checked by the Lean kernel. The files with search trees and tables were written by programs, but how they were found plays no role for their correctness.
 
 The proof of Theorem~\ref{thm:main} consists of ten files with about 2300 lines. It follows the argument in the text, with small differences. Probabilities are replaced by sums over all permutations of $[r]$, the constants are different, and the version of Ramsey's theorem for $s$-sets that we need is proved from scratch. Lean asserts only that a constant exists. It does not check the values of $t$, $J$, $V$ and $r_0$ in Section~\ref{sec:replace} or the numbers $25$ and $33$ in Section~\ref{sec:homogeneous}. The proof of Theorem~\ref{thm:large} from the bound~\eqref{eq:descent} consists of 26 further files with about 2400 lines. It has the same structure as Section~\ref{sec:large}, but some details differ. In particular, Lemma~\ref{lem:stepone} is proved with a finite search tree for rows with $12$ points, the constant $Q$ is larger by one, and Lean asserts only that $K$ exists.
 
@@ -993,7 +995,7 @@ This work was done with extensive use of AI systems. Agents based on OpenAI Code
 
 \section*{Versions}
 
-The first version of this article, of 26 December 2026, contained Theorem~\ref{thm:main} and the case $k\le7$ of Theorem~\ref{thm:seven}. The second version, of the same day, added Theorem~\ref{thm:large} with its proof in Section~\ref{sec:large}. This third version extends Theorem~\ref{thm:seven} from seven to ten colors (Section~\ref{sub:ten}) and adds Theorem~\ref{thm:explicit} (Section~\ref{sec:explicit}). The proofs of the earlier results are unchanged.
+The first version of this article, of 26 December 2026, contained Theorem~\ref{thm:main} and the case $k\le7$ of Theorem~\ref{thm:seven}. The second version, of the same day, added Theorem~\ref{thm:large} with its proof in Section~\ref{sec:large}. This third version extends Theorem~\ref{thm:seven} from seven to ten colors (Section~\ref{sub:ten}) and adds Theorem~\ref{thm:explicit} (Section~\ref{sec:explicit}). The proofs of the earlier results are unchanged. The first two versions did not mention that $R_2(D_6)=8$ had been announced in~\cite{Octopus}; this is corrected in the introduction.
 
 \section*{License}
 
